@@ -135,7 +135,11 @@
     <div class="sanchaya-project-section">
         <div class="sanchaya-project-header">
             <a href="/"><img src="/img/sanchaya-logo.png" alt="Sanchaya Logo" class="sanchaya-logo"></a>
-            <h2>Sanchaya Font Projects</h2>
+            <div class="sanchaya-project-title">
+                <h2>Sanchaya Font Projects</h2>
+                <p>Original and historical revival Kannada typefaces from Sanchaya Type Foundry, free and open source.</p>
+            </div>
+            <a class="sanchaya-more" href="/foundry/">Visit the Type Foundry <i class="fas fa-arrow-right"></i></a>
         </div>
         <div class="sanchaya-fonts-grid">
             <a href="/family/KarnataGTN"><div class="font"><div class="header"><h4 class="family-name">Karnata GTN</h4><span class="developer-name">G.T. Narayana Rao Style</span><span class="license-open">Open Source</span><span class="n-styles">6 styles</span></div><div class="font-text" style="font-family:'KarnataGTN Regular', serif;">ನಾವು ಅದನ್ನು ತಿಳಿದುಕೊಳ್ಳುವ ಮೊದಲು, ನಾವು ನೆಲವನ್ನು ತೊರೆದಿದ್ದೇವೆ.</div></div></a>
@@ -152,8 +156,15 @@
         <button type="button" class="collection-tab" data-collection="sanchaya">Sanchaya</button>
         <button type="button" class="collection-tab" data-collection="kingdom">Kingdoms</button>
         <button type="button" class="collection-tab" data-collection="print-era">Print Era</button>
+        <button type="button" class="collection-tab filter-tab" data-license="open-source">Open Source</button>
+        <button type="button" class="collection-tab filter-tab" data-license="proprietary">Proprietary</button>
+        <button type="button" class="collection-tab filter-tab" data-category="Variable">Variable</button>
+        <button type="button" class="collection-tab filter-tab" data-category="Serif">Serif</button>
+        <button type="button" class="collection-tab filter-tab" data-category="Sans Serif">Sans Serif</button>
+        <button type="button" class="collection-tab filter-tab" data-category="Handwriting">Handwriting</button>
     </div>
 </div>
+<%- typeof seoAz !== 'undefined' ? seoAz : '' %>
 <div class="container">
     <div class="customizer">
         <span>x of n family</span>

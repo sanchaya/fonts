@@ -8,7 +8,7 @@
   
   <% if (typeof familyMetadata !== 'undefined' && familyMetadata) { %>
   <div class="family-meta-info">
-    <h2 class="family-title"><%= data.family %>
+    <h1 class="family-title"><%= data.family %>
       <% if (typeof fontQuality !== 'undefined' && fontQuality && fontQuality.totalScore !== undefined) { %>
       <span class="quality-badge-sm" style="background: <%= fontQuality.gradeColor %>; color: #fff;">
         <%= fontQuality.grade %> <%= fontQuality.totalScore %>%
@@ -16,7 +16,7 @@
         <% if (fontQuality.warnings > 0) { %><span class="qa-fam-wrn"><%= fontQuality.warnings %>W</span><% } %>
       </span>
       <% } %>
-    </h2>
+    </h1>
     <div class="meta-details">
       <% if (familyMetadata.author) { %>
       <div class="meta-item">

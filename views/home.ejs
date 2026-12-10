@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <% if (typeof seoHead !== 'undefined' && seoHead) { %><%- seoHead %><% } else { %>
     <title>ಫಾಂಟ್ಸ್ ಸಂಚಯ - ಕನ್ನಡದ ಫಾಂಟ್ಗಳಿಗೊಂದು ಸಂಚಯ</title>
+    <%- include('partials/social-meta') %>
+    <% } %>
     <base href="/">
     <link rel="icon" type="image/png" href="/img/favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
@@ -28,6 +31,7 @@
         <%- include('aboutUs/aboutUs') %>
     <% } else { %>
         <%- include('home/home') %>
+        <% if (typeof seoBody !== 'undefined') { %><%- seoBody %><% } %>
     <% } %>
 
     <%- include('partials/popup') %>

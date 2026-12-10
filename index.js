@@ -310,6 +310,47 @@ app.use(fileUpload());
 
 /*----------app usage and set-------------- */
 
+// SEO layer: pre-rendered pages from `npm run build` (dist/). Additive: skipped entirely if dist/ is absent.
+const SEO_DIST = path.join(__dirname, 'dist')
+const seoFragment = name => { try { return fs.readFileSync(path.join(SEO_DIST, '_home', name), 'utf8') } catch { return '' } }
+const seoSlug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const readFrag = (dir, name) => { try { return fs.readFileSync(path.join(SEO_DIST, dir, name), 'utf8') } catch { return '' } }
+if (fs.existsSync(SEO_DIST)) {
+    app.use('/assets', express.static(path.join(SEO_DIST, 'assets')))
+    ;['sitemap.xml', 'robots.txt'].forEach(f => app.get('/' + f, (req, res) => res.sendFile(path.join(SEO_DIST, f))))
+    const familyMap = JSON.parse(readFrag('.', 'family-map.json') || '{}')
+    // one URL per font: lowercase slugs redirect to the app's own /family/<Key> page
+    app.get('/family/:slug', (req, res, next) => {
+        const key = familyMap[req.params.slug]
+        if (key && key !== req.params.slug) return res.redirect(301, '/family/' + encodeURIComponent(key))
+        next()
+    })
+    // category / directory / foundry / guide pages render inside the app layout
+    app.get(/^\/(foundry|directory\/(?:open-source|commercial)|category\/[a-z-]+|guides\/[a-z-]+)\/?$/, (req, res, next) => {
+        const dir = path.join('_pages', '/' + req.params[0])
+        const seoBody = readFrag(dir, 'body.html')
+        if (!seoBody) return next()
+        res.render('seo-page', { page: { ...pages }, seoHead: readFrag(dir, 'head.html'), seoBody })
+    })
+}
+
+const SITE_URL = 'https://fonts.sanchaya.net'
+const SOCIAL_PAGES = {
+    '/about': ['About Fonts Sanchaya — Kannada Font Index Project', 'About the Sanchaya Kannada font index and type foundry: a community-built directory of Kannada fonts with licenses, specimens and rendering checks.'],
+    '/help': ['Help & Guide — Fonts Sanchaya', 'How to browse, preview and compare Kannada fonts, read glyph and OpenType details, and understand the font quality rating on Fonts Sanchaya.'],
+    '/stats': ['Kannada Font Statistics — Fonts Sanchaya', 'Statistics on Kannada fonts: families, styles, open-source vs proprietary licenses, and rendering quality grades.'],
+    '/unicode-blocks': ['Unicode Blocks Reference — Fonts Sanchaya', 'Reference of all Unicode blocks with character grids; paste a character to find its block. Useful for checking Kannada font coverage.'],
+    '/visualizations': ['Kannada Font Visualizations — Fonts Sanchaya', 'Word cloud, font comparison, glyph gallery and font bingo for exploring Kannada typefaces.'],
+    '/tools/engine-inspector': ['Kannada Rendering Engine Inspector — Fonts Sanchaya', 'Compare how the browser and HarfBuzz shape Kannada text for any font, to find rendering and shaping bugs.'],
+    '/getSuggestionForm': ['Suggest a Kannada Font — Fonts Sanchaya', 'Know a Kannada font we have not indexed? Suggest it to help build the most complete Kannada font directory.'],
+    '/bug-reports': ['Font Rendering Bug Reports — Fonts Sanchaya', 'Community-reported Kannada font rendering issues and their status.', true],
+}
+app.use((req, res, next) => {
+    const p = SOCIAL_PAGES[req.path.replace(/\/$/, '')]
+    if (p) res.locals.social = { title: p[0], description: p[1], url: SITE_URL + req.path.replace(/\/$/, ''), noindex: !!p[2] }
+    next()
+})
+
 app.use(router)
 
 app.use(express.static(path.join(__dirname,'static')))
@@ -398,8 +439,20 @@ router.get('/font/:family/:font', async (req,res) => {
         console.error('Error generating inline QA report for', param.family, ':', err.message)
     }
 
+    // display name: family from fonts.json, plus the style/file name only when it adds information
+    const famName = (getFontsForFamilyPage(param.family) || {}).family || param.family
+    const fontTitle = font.startsWith(famName) && !/^[a-z]/.test(font.slice(famName.length)) ? font : `${famName} (${font})`
+    const staticFamily = fs.existsSync(path.join(SEO_DIST, '_family', seoSlug(param.family), 'head.html'))
     let parsingData = {
         page:page,
+        pageTitle: `${fontTitle} — Kannada Font Glyphs, OpenType & Rendering QA | ಫಾಂಟ್ಸ್ ಸಂಚಯ`,
+        social: {
+            title: `${fontTitle} — Kannada Font | ಫಾಂಟ್ಸ್ ಸಂಚಯ`,
+            description: `${famName} Kannada font: glyph inspector, OpenType features and rendering QA.${fontMetadata.author ? ' Designer: ' + fontMetadata.author + '.' : ''}${fontMetadata.license ? ' License: ' + fontMetadata.license + '.' : ''}`,
+            url: SITE_URL + '/family/' + encodeURIComponent(param.family),
+            image: staticFamily ? SITE_URL + '/assets/specimens/' + seoSlug(param.family) + '.png' : undefined,
+            imageAlt: `${famName} Kannada font specimen preview`
+        },
         font:font,
         fontFamily: param.family,
         fontDirectory: fontDirectory,
@@ -445,6 +498,13 @@ router.get('/family/:family',(req,res) => {
 
     let parsingData = {
         page:page,
+        seoHead: readFrag(path.join('_family', seoSlug(family)), 'head.html'),
+        seoBody: readFrag(path.join('_family', seoSlug(family)), 'body.html'),
+        social: {
+            title: `${(fontData && fontData.family) || family} Kannada Font | ಫಾಂಟ್ಸ್ ಸಂಚಯ`,
+            description: `${(fontData && fontData.family) || family} Kannada font family: styles, glyphs, license and quality rating.`,
+            url: SITE_URL + '/family/' + encodeURIComponent(family)
+        },
         data:fontData,
         familyMetadata: familyMetadata,
         fontQuality: fontQuality
@@ -637,7 +697,10 @@ router.get('/', (req,res) => {
     let pag = {...pages}
     pag.fontShowPage = true
     let parsingData = {
-        page:pag
+        page:pag,
+        seoHead: seoFragment('head.html'),
+        seoBody: seoFragment('body.html'),
+        seoAz: seoFragment('az.html')
     }
     res.render('home',parsingData)
 })

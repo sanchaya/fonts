@@ -1,5 +1,9 @@
 # ಫಾಂಟ್ಸ್ ಸಂಚಯ - Kannada Fonts Showcase
 
+**🔗 https://fonts.sanchaya.net** — the Kannada font index & directory, and home of the Sanchaya Type Foundry (original and historical revival typefaces, open-source downloads).
+
+The Express app (`npm start`) is the site. `npm run build` additionally pre-renders the SEO layer into `dist/` (family, foundry, directory, category and guide pages, specimen images, `sitemap.xml`, `robots.txt`, homepage SEO fragments); `index.js` serves it alongside the existing pages when `dist/` exists. Run the build on deploy (Docker does; Heroku-style hosts run it automatically).
+
 Sanchaya is building an index for Kannada fonts to locate, preview, and identify fonts. This project is crowdsourced from the community.
 
 ## Font License Notes

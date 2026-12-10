@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>ಫಾಂಟ್ಸ್ ಸಂಚಯ - ಕನ್ನಡ ಫಾಂಟ್ಗಳಿಗೊಂದು ಸಂಚಯ</title>
-  <base href="/">
+  <% if (typeof seoHead !== 'undefined' && seoHead) { %><%- seoHead %><% } else { %>
+  <title><%= typeof pageTitle !== 'undefined' && pageTitle ? pageTitle : 'ಫಾಂಟ್ಸ್ ಸಂಚಯ - ಕನ್ನಡ ಫಾಂಟ್ಗಳಿಗೊಂದು ಸಂಚಯ' %></title>
+  <%- include('partials/social-meta') %>
+  <% } %>
   <link rel="icon" type="image/png" href="/img/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/img/android-chrome-192x192.png">
@@ -131,6 +133,7 @@
         <h2 class="text-danger" style="text-align: center;"><%= msg %></h2>
     <% }else if(page.fontFamilyPage){ %>
         <%- include('fontFamilyPage/fontFamilyPage', {data: data, fontQuality: typeof fontQuality !== 'undefined' ? fontQuality : null}) %>
+        <% if (typeof seoBody !== 'undefined' && seoBody) { %><%- seoBody %><% } %>
     <% } %>
 
     <footer class="site-footer">

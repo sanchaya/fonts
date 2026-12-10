@@ -64,3 +64,24 @@
         <i class="fa fa-bars fa-lg hamburger-icon" aria-hidden="true"></i>
     </div>
 </nav>
+
+<%# Top-bar menus: open on click as well as hover (hover is handled in main.css). Self-contained so every page gets it. %>
+<style>.menu-items .dropdown.open > .dropdown-content{display:block}</style>
+<script>
+(function () {
+    var drops = document.querySelectorAll('.menu-items .dropdown')
+    function closeAll(except) { drops.forEach(function (d) { if (d !== except) d.classList.remove('open') }) }
+    drops.forEach(function (d) {
+        var btn = d.querySelector('.dropbtn')
+        if (!btn) return
+        btn.addEventListener('click', function (e) {
+            e.preventDefault(); e.stopPropagation()
+            var wasOpen = d.classList.contains('open')
+            closeAll()
+            if (!wasOpen) d.classList.add('open')
+        })
+    })
+    document.addEventListener('click', function () { closeAll() })
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll() })
+})()
+</script>

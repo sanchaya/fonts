@@ -2,7 +2,7 @@ $(document).ready(function () {
     //main function
     $(".right-nav > *").click(clickedForRipple);
     $('.slide-menu .slide-menu-item li').click(clickedForRipple);
-    $('.dropbtn').click(clickedForDropdown)
+    $('.dropbtn').not('.menu-items .dropbtn').click(clickedForDropdown) // top-bar menus open on CSS hover, not click
     
     //clicked for font moved to home page api after inserting element
     //$('.fonts-cnt .font').click(clickedForRippleOnFont)
@@ -293,7 +293,17 @@ function collection_tabs(){
         $(this).addClass('active')
 
         const collection = $(this).data('collection')
-        currentFilters.collections = collection === 'all' ? [] : [collection]
+        currentFilters.collections = (!collection || collection === 'all') ? [] : [collection]
+
+        // filter tabs (Open Source, Variable, Serif...) reuse the existing license/category filters.
+        // Remember the dropdown-driven values and restore them when a non-filter tab is chosen.
+        const license = $(this).data('license'), category = $(this).data('category')
+        if (window._tabSaved === undefined && (license || category)) window._tabSaved = { licenseType: currentFilters.licenseType, categories: currentFilters.categories }
+        if (window._tabSaved) {
+            currentFilters.licenseType = license || window._tabSaved.licenseType
+            currentFilters.categories = category ? [category] : window._tabSaved.categories
+            if (!license && !category) window._tabSaved = undefined
+        }
         applyFilters()
     })
 }
@@ -710,8 +720,9 @@ document.addEventListener('click', function(e){
 
 // function to reload dropdown 
 function reloadAllDropdown(){
-    $('.dropdown-content').css('display', 'none')
-    $('.dropbtn i').attr('class','fas fa-caret-down')
+    // skip the top-bar menus: an inline display:none here would permanently override their :hover rule
+    $('.dropdown-content').not('.menu-items .dropdown-content').css('display', 'none')
+    $('.dropbtn i').not('.menu-items .dropbtn i').attr('class','fas fa-caret-down')
 }
 
 // Contribution popup functionality (vachana.sanchaya.net style)
@@ -796,12 +807,7 @@ function initContributionPopup() {
         });
     }
 
-    // Auto-show after 5 seconds if not previously shown
-    if (!donationPopupShown) {
-        setTimeout(function() {
-            toggleDonationPopup();
-        }, 5000);
-    }
+    // Auto-show disabled: the popup opens only when the support bar is clicked.
 }
 
 // Initialize when DOM is ready

@@ -1,0 +1,16 @@
+name: SEO build check
+on:
+  pull_request:
+  push: { branches: [main] }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 } # sitemap lastmod uses git history
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: sudo apt-get install -y fonts-dejavu-core # Latin fallback for specimen cards
+      - run: npm ci
+      - run: npm run build # writes dist/; the Express app serves it (see index.js)
+      - run: test -f dist/sitemap.xml && test -f dist/robots.txt && test -f dist/_home/head.html
