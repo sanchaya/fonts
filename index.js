@@ -1,8 +1,8 @@
 const express = require('express')
-const multer = require('multer');
 const fileUpload = require('express-fileupload');
 const contributedFolder = require('./contributedFolder');
-const { exec } = require('child_process');
+const { execFile } = require('child_process');
+const crypto = require('crypto');
 const { promisify } = require('util');
 const os = require('os');
 
@@ -24,6 +24,7 @@ const unicodeBlocks = require('./unicodeBlocksData')
 const router = express.Router()
 
 const app = express()
+app.set('trust proxy', 1) // behind a proxy: req.ip is the real visitor, needed for rate limits and bug votes
 
 const path = require('path')
 
@@ -36,12 +37,26 @@ if (!ADMIN_PASSWORD) {
     console.error('  Set it with: export ADMIN_PASSWORD="your-secure-password"')
 }
 
+// Without SESSION_SECRET a random one is used: sessions reset on restart, but cookies cannot be forged.
+if (!process.env.SESSION_SECRET) console.error('WARNING: SESSION_SECRET not set; using a random one for this process.')
 app.use(session({
-    secret: process.env.SESSION_SECRET || 'CHANGE_ME',
+    secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
     resave: false,
-    saveUninitialized: true,
-    cookie: { maxAge: 24 * 60 * 60 * 1000 }
+    saveUninitialized: false,
+    cookie: { maxAge: 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax' }
 }))
+
+// Tiny in-memory limiter for public POST routes. shortcut: per process, resets on restart; use a shared store if we run many processes.
+const hits = new Map()
+const rateLimit = (max, windowMs = 60000) => (req, res, next) => {
+    const now = Date.now(), k = req.path + '|' + req.ip
+    const h = (hits.get(k) || []).filter(t => now - t < windowMs)
+    if (h.length >= max) return res.status(429).json({ ok: false, error: 'Too many requests. Try again later.' })
+    h.push(now); hits.set(k, h)
+    if (hits.size > 5000) for (const [key, v] of hits) if (!v.some(t => now - t < windowMs)) hits.delete(key)
+    next()
+}
+const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y) }
 
 const {get_all_data, get_all_conjuncts,getFonts,getFontFromParam, getFontsForFamilyPage} = require('./Main/fontSelectedPage/fontSelectedPage')
 
@@ -101,6 +116,7 @@ const saveBugReport = (report) => {
 }
 
 const getFontDir = (family) => {
+    if (/[\/\\]|\.\./.test(family)) return '__invalid__' // never leave static/Fonts
     const underscoreDir = family.replace(/-/g, '_')
     const underscorePath = path.join(__dirname, 'static', 'Fonts', underscoreDir)
     if (fs.existsSync(underscorePath)) return underscoreDir
@@ -229,20 +245,21 @@ const requireLogin = (req, res, next) => {
 
 let contributionStats = { contributed: 0, remind: 0, closed: 0 };
 
-const STATS_FILE = path.join(__dirname, '..', 'contributionStats.json');
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '..') // mount a volume here in Docker
+const STATS_FILE = path.join(DATA_DIR, 'contributionStats.json');
 
 try {
     const data = fs.readFileSync(STATS_FILE, 'utf8');
     contributionStats = JSON.parse(data);
 } catch {}
 
-router.post('/api/contribution-stats', (req, res) => {
+router.post('/api/contribution-stats', rateLimit(30), (req, res) => {
     const { response } = req.body;
     if (response && contributionStats[response] !== undefined) {
         contributionStats[response]++;
         try {
             fs.writeFileSync(STATS_FILE, JSON.stringify(contributionStats, null, 2));
-        } catch {}
+        } catch (e) { console.error('Could not save stats:', e.message) }
     }
     res.json({ success: true, stats: contributionStats });
 });
@@ -252,7 +269,7 @@ router.get('/api/contribution-stats', (req, res) => {
 });
 
 // User contacts for follow-up
-const CONTACTS_FILE = path.join(__dirname, '..', 'userContacts.json');
+const CONTACTS_FILE = path.join(DATA_DIR, 'userContacts.json');
 
 let userContacts = [];
 try {
@@ -260,53 +277,42 @@ try {
     userContacts = JSON.parse(data);
 } catch {}
 
-router.post('/api/user-contacts', (req, res) => {
+router.post('/api/user-contacts', rateLimit(5), (req, res) => {
+    const cut = v => String(v || '').slice(0, 200)
     const { name, email, phone } = req.body;
-    if (name || email || phone) {
+    if ((name || email || phone) && userContacts.length < 5000) {
         const contact = {
-            name: name || '',
-            email: email || '',
-            phone: phone || '',
+            name: cut(name),
+            email: cut(email),
+            phone: cut(phone),
             timestamp: new Date().toISOString()
         };
         userContacts.push(contact);
         try {
             fs.writeFileSync(CONTACTS_FILE, JSON.stringify(userContacts, null, 2));
-        } catch {}
+        } catch (e) { console.error('Could not save contacts:', e.message) }
     }
     res.json({ success: true });
 });
 
-router.get('/api/user-contacts', (req, res) => {
+router.get('/api/user-contacts', requireAdmin, (req, res) => {
     res.json(userContacts);
 });
 
-const storage = multer.diskStorage({
-    destination: function (req, file, cb) {
-        const filename = file.originalname;
-        const foldername = filename.split('.')[0];
-        const folderPath = path.join(__dirname, 'static', 'Fonts', foldername);
-        if (!fs.existsSync(folderPath)) {
-            fs.mkdirSync(folderPath);
-        }
+// Suggested fonts go to a folder that is NOT served publicly, with a safe name and a size cap (see fileUpload limits below).
+const UPLOAD_DIR = path.join(DATA_DIR, 'uploads')
+const saveSuggestedFont = (file) => {
+    if (!file || !/\.(ttf|otf|woff2?)$/i.test(file.name)) return
+    fs.mkdirSync(UPLOAD_DIR, { recursive: true })
+    return file.mv(path.join(UPLOAD_DIR, Date.now() + '-' + path.basename(file.name).replace(/[^\w.-]/g, '_')))
+}
 
-        cb(null,folderPath);
-    },
-    filename: function (req, file, cb) {
-        cb(null, file.originalname);
-    }
-});
-
-const upload = multer({ 
-    storage: storage,
-});
-
-const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 const RENDER_SCRIPT = path.join(__dirname, 'engine-inspector', 'bin', 'render-harfbuzz.py');
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(fileUpload());
+app.use(fileUpload({ limits: { fileSize: 10 * 1024 * 1024 }, abortOnLimit: true }));
 
 /*----------app usage and set-------------- */
 
@@ -361,7 +367,7 @@ app.set('views', path.join(__dirname, 'views'))
 app.set('view engine', 'ejs')
 
 app.use(function(req,res,next){
-    res.send('page does not exist')
+    res.status(404).send('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Page not found | Fonts Sanchaya</title><meta name="robots" content="noindex"></head><body><h1>Page not found</h1><p><a href="/">Back to the Kannada font index</a></p></body></html>')
 })
 
 
@@ -374,8 +380,7 @@ var throwErrorPage = (res,msg) =>{
         page:page,
         msg:msg
     }
-    res.render('index',parsingData)
-    res.end()
+    res.status(404).render('index',parsingData)
 }
 
 
@@ -445,7 +450,7 @@ router.get('/font/:family/:font', async (req,res) => {
     const staticFamily = fs.existsSync(path.join(SEO_DIST, '_family', seoSlug(param.family), 'head.html'))
     let parsingData = {
         page:page,
-        pageTitle: `${fontTitle} — Kannada Font Glyphs, OpenType & Rendering QA | ಫಾಂಟ್ಸ್ ಸಂಚಯ`,
+        pageTitle: `${fontTitle} — Kannada Font Glyphs & OpenType | Sanchaya`,
         social: {
             title: `${fontTitle} — Kannada Font | ಫಾಂಟ್ಸ್ ಸಂಚಯ`,
             description: `${famName} Kannada font: glyph inspector, OpenType features and rendering QA.${fontMetadata.author ? ' Designer: ' + fontMetadata.author + '.' : ''}${fontMetadata.license ? ' License: ' + fontMetadata.license + '.' : ''}`,
@@ -727,8 +732,9 @@ router.get('/getSuggestionForm', (req, res) => {
     res.render('fontSuggestionPage', { page: pag });
 });
 
-router.post('/submit-suggestion', upload.single('fontfile'), (req, res) => {
+router.post('/submit-suggestion', rateLimit(5), async (req, res) => {
     const fontData = req.body;
+    try { await saveSuggestedFont(req.files && req.files.fontfile) } catch (e) { console.error('Upload failed:', e.message) }
 
     contributedFolder.insertContributedFont(fontData, (err, lastInsertedId) => {
         if (err) {
@@ -739,7 +745,7 @@ router.post('/submit-suggestion', upload.single('fontfile'), (req, res) => {
     
 });
 
-router.post('/submit-bug-report', (req, res) => {
+router.post('/submit-bug-report', rateLimit(5), (req, res) => {
     const { fontFamily, fontName, email, description, browser, os } = req.body;
     
     if (!fontFamily || !description) {
@@ -765,9 +771,9 @@ router.get('/login', requireLogin, (req, res) => {
     res.render('login')
 })
 
-router.post('/login', (req, res) => {
+router.post('/login', rateLimit(10), (req, res) => {
     const { username, password } = req.body
-    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+    if (ADMIN_PASSWORD && same(username, ADMIN_USERNAME) && same(password, ADMIN_PASSWORD)) {
         req.session.isAdmin = true
         res.redirect('/admin')
     } else {
@@ -802,11 +808,12 @@ router.get('/bug-reports', (req, res) => {
 })
 
 router.get('/api/bug-reports', (req, res) => {
-    const bugReports = loadBugReports()
+    // public: no emails, no voter IPs
+    const bugReports = loadBugReports().map(({ email, acknowledgedBy, ...rest }) => rest)
     res.json(bugReports)
 })
 
-router.post('/api/acknowledge-bug/:id', (req, res) => {
+router.post('/api/acknowledge-bug/:id', rateLimit(20), (req, res) => {
     const reports = loadBugReports()
     const index = reports.findIndex(r => r.id == req.params.id)
     
@@ -930,7 +937,7 @@ router.get('/qa-report/:family', (req, res) => {
         res.type('html').send(html);
     } catch (err) {
         console.error('Error generating QA report for', family, ':', err.message);
-        res.status(500).type('html').send(`<h1>Error generating QA report</h1><p>${err.message}</p>`);
+        res.status(500).type('html').send(`<h1>Error generating QA report</h1>`);
     }
 });
 
@@ -979,9 +986,8 @@ router.post('/api/engine-inspector/render', async (req, res) => {
 
         tmpOut = path.join(os.tmpdir(), `render-${Date.now()}-${Math.random().toString(36).slice(2)}.png`);
         const featureStr = Object.keys(features).length > 0 ? JSON.stringify(features) : '{}';
-        const cmd = `python3 ${RENDER_SCRIPT} ${JSON.stringify(fontFiles[0])} ${JSON.stringify(text)} ${JSON.stringify(tmpOut)} ${fontSize} ${JSON.stringify(script || '')} ${JSON.stringify(language || '')} ${JSON.stringify(featureStr)}`;
-
-        const { stdout } = await execAsync(cmd, { timeout: 15000, maxBuffer: 10 * 1024 * 1024 });
+        const size = String(Math.min(Math.max(parseInt(fontSize) || 64, 8), 400));
+        const { stdout } = await execFileAsync('python3', [RENDER_SCRIPT, fontFiles[0], String(text), tmpOut, size, String(script || ''), String(language || ''), featureStr], { timeout: 15000, maxBuffer: 10 * 1024 * 1024 });
         const result = JSON.parse(stdout);
 
         if (fs.existsSync(tmpOut)) {
@@ -1031,9 +1037,8 @@ router.post('/api/engine-inspector/upload-render', async (req, res) => {
 
         tmpOut = path.join(os.tmpdir(), `render-${Date.now()}-${Math.random().toString(36).slice(2)}.png`);
         const featureStr = Object.keys(features).length > 0 ? JSON.stringify(features) : '{}';
-        const cmd = `python3 ${RENDER_SCRIPT} ${JSON.stringify(tmpFontPath)} ${JSON.stringify(textParam)} ${JSON.stringify(tmpOut)} ${fontSize} ${JSON.stringify(script || '')} ${JSON.stringify(language || '')} ${JSON.stringify(featureStr)}`;
-
-        const { stdout } = await execAsync(cmd, { timeout: 15000, maxBuffer: 10 * 1024 * 1024 });
+        const size = String(Math.min(Math.max(parseInt(fontSize) || 72, 8), 400));
+        const { stdout } = await execFileAsync('python3', [RENDER_SCRIPT, tmpFontPath, String(textParam), tmpOut, size, String(script || ''), String(language || ''), featureStr], { timeout: 15000, maxBuffer: 10 * 1024 * 1024 });
         const result = JSON.parse(stdout);
 
         if (fs.existsSync(tmpOut)) {

@@ -161,6 +161,9 @@ fs.rmSync(DIST, { recursive: true, force: true })
 
 const VOWELS = 'ಅ ಆ ಇ ಈ ಉ ಊ ಋ ಎ ಏ ಐ ಒ ಓ ಔ ಅಂ ಅಃ', CONS = 'ಕ ಖ ಗ ಘ ಙ ಚ ಛ ಜ ಝ ಞ ಟ ಠ ಡ ಢ ಣ ತ ಥ ದ ಧ ನ ಪ ಫ ಬ ಭ ಮ ಯ ರ ಲ ವ ಶ ಷ ಸ ಹ ಳ'
 const usable = families.filter(f => f.file)
+// Same numbers the /stats page shows: all families in fonts.json, every style file, open count, foundries, designers.
+const STATS = { families: families.length, styles: Object.values(fontsJson).reduce((n, x) => n + x.fonts.length, 0), open: families.filter(f => f.open).length,
+  foundries: new Set(families.map(f => (f.m.foundry || '').trim()).filter(Boolean)).size, designers: new Set(families.map(f => (f.m.author || '').trim()).filter(Boolean)).size }
 const skipped = families.filter(f => !f.file).map(f => f.key)
 const bySlug = new Map()
 for (const f of usable) { if (bySlug.has(f.slug)) throw new Error('duplicate slug ' + f.slug); bySlug.set(f.slug, f) }
@@ -184,8 +187,8 @@ for (const [cat, [en, kn, blurb]] of Object.entries(catInfo)) {
   if (!list.length) { console.warn('! empty category', cat); continue }
   const url = `/category/${cat}/`
   pagesOut.push([url, 0.8])
-  page({ url, title: `${en} — Free Unicode Downloads & Previews | Sanchaya`,
-    description: `${en} (${kn}): ${list.length} Kannada fonts with live previews, licenses and credits. ${blurb}`.slice(0, 300),
+  page({ url, title: `${en} | Sanchaya`,
+    description: `${en} (${kn}): ${list.length} Kannada font families with live previews, licenses and credits. ${blurb}`.slice(0, 300),
     crumbs: [['Home', '/'], [en, url]], image: `/assets/specimens/${list[0].slug}.png`,
     ld: [{ '@type': 'CollectionPage', name: en, url: SITE + url, inLanguage: ['kn', 'en'], mainEntity: { '@type': 'ItemList', itemListElement: list.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + famUrl(f) })) } }],
     body: `<h1>${en} <small lang="kn">${kn}</small></h1><p>${blurb}</p><p>${list.length} families:</p>${grid(list)}` })
@@ -193,7 +196,7 @@ for (const [cat, [en, kn, blurb]] of Object.entries(catInfo)) {
 
 // guide
 page({ url: '/guides/nudi-vs-unicode-kannada-fonts/', crumbs: [['Home', '/'], ['Guides', '/guides/nudi-vs-unicode-kannada-fonts/'], ['Nudi vs Unicode', '/guides/nudi-vs-unicode-kannada-fonts/']],
-  title: 'Nudi vs Unicode Kannada Fonts — ASCII Legacy Encoding Explained | Sanchaya',
+  title: 'Nudi vs Unicode Kannada Fonts Explained | Sanchaya',
   description: 'Nudi/Baraha ASCII legacy Kannada fonts vs Unicode Kannada fonts (ನುಡಿ vs ಯೂನಿಕೋಡ್): searchability, portability, and which to choose. With links to Unicode Kannada fonts.',
   ld: [{ '@type': 'Article', headline: 'Nudi vs Unicode Kannada fonts', inLanguage: ['en', 'kn'], author: { '@type': 'Organization', name: 'Sanchaya' }, dateModified: LASTMOD, mainEntityOfPage: SITE + '/guides/nudi-vs-unicode-kannada-fonts/' }],
   body: `<h1>Nudi vs Unicode Kannada fonts <small lang="kn">ನುಡಿ ಮತ್ತು ಯೂನಿಕೋಡ್ ಫಾಂಟ್‌ಗಳು</small></h1>
@@ -222,8 +225,8 @@ for (const f of usable) {
   const facts = [f.weights.length ? `weights: ${f.weights.join(', ')}` : '', axesTxt ? `variable axes: ${axesTxt}` : '', `${f.styles} style${f.styles === 1 ? '' : 's'}`].filter(Boolean).join('; ')
   const uni = f.unicode === true ? 'Unicode' : f.unicode === false ? 'legacy-encoded (non-Unicode)' : ''
   const title = direct
-    ? `${f.name} Kannada Font — Free Open-Source Download & Specimen | Sanchaya Type Foundry`
-    : `${f.name} Kannada Font — Specimen Preview, Glyphs & Foundry Info | Sanchaya`
+    ? `${f.name} Kannada Font — Free Download | Sanchaya`
+    : `${f.name} Kannada Font — Specimen & Info | Sanchaya`
   const description = `${f.name} (${f.name} ಕನ್ನಡ ಫಾಂಟ್) ${uni} Kannada font by ${m.author || m.foundry || 'unknown designer'}${m.foundry ? ' / ' + m.foundry : ''}. License: ${lic}. ${facts}.`.replace(/\s+/g, ' ')
   // Google-Fonts-style prose, built only from recorded/measured data
   const prose = `${f.name} is a ${uni ? uni + ' ' : ''}Kannada typeface${m.author ? ` designed by ${m.author}` : ''}${m.foundry ? ` and published by ${m.foundry}` : ''}. It is distributed under the ${lic} license${direct ? ', which permits free use and redistribution' : ''}. `
@@ -281,7 +284,7 @@ var a=document.createElement('a');a.download='${f.slug}-specimen.png';a.href=cv.
 const byKind = (...k) => usable.filter(f => k.includes(f.kind))
 const sanchaya = byKind('sanchaya')
 page({ url: '/foundry/', crumbs: [['Home', '/'], ['Sanchaya Type Foundry', '/foundry/']],
-  title: 'Sanchaya Type Foundry — Original & Revival Kannada Typefaces, Free Open-Source Downloads',
+  title: 'Sanchaya Type Foundry — Original & Revival Kannada Fonts',
   description: `ಸಂಚಯ ಟೈಪ್ ಫೌಂಡ್ರಿ — Sanchaya Type Foundry publishes original and historical revival Kannada typefaces (Karnata F Kittel, Karnata GTN and more) as open-source downloads. ${sanchaya.length} families.`,
   ld: [{ '@type': 'Organization', name: 'Sanchaya Type Foundry', url: SITE + '/foundry/', parentOrganization: { '@type': 'Organization', name: 'Sanchaya', url: 'https://sanchaya.org' } }],
   body: `<h1>Sanchaya Type Foundry <small lang="kn">ಸಂಚಯ ಟೈಪ್ ಫೌಂಡ್ರಿ</small></h1>
@@ -291,20 +294,20 @@ page({ url: '/foundry/', crumbs: [['Home', '/'], ['Sanchaya Type Foundry', '/fou
 pagesOut.push(['/foundry/', 0.9])
 
 const dirPage = (url, title, h1, intro, list, faq = []) => {
-  page({ url, title, description: `${h1}: ${list.length} Kannada fonts with specimens, license details and official links. ${intro}`.slice(0, 300), crumbs: [['Home', '/'], [h1, url]],
+  page({ url, title, description: `${h1}: ${list.length} Kannada font families with specimens, license details and official links. ${intro}`.slice(0, 300), crumbs: [['Home', '/'], [h1, url]],
     ld: [{ '@type': 'CollectionPage', name: h1, url: SITE + url, inLanguage: ['kn', 'en'] }, ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }] : [])],
     body: `<h1>${h1}</h1><p>${intro}</p><input class="q" type="search" placeholder="Filter / ಹುಡುಕಿ" style="padding:8px;width:100%;max-width:360px">${grid(list)}${faq.length ? '<h2>FAQ</h2>' + faq.map(([q, a]) => `<details open><summary>${esc(q)}</summary><p>${a}</p></details>`).join('') : ''}`,
     script: FILTER })
   pagesOut.push([url, 0.8])
 }
 const FILTER = `<script>document.querySelector('.q').oninput=function(e){var q=e.target.value.toLowerCase();document.querySelectorAll('.seo .grid li').forEach(function(l){l.style.display=l.textContent.toLowerCase().indexOf(q)<0?'none':''})}</script>`
-dirPage('/directory/open-source/', 'Free & Open-Source Kannada Fonts (SIL OFL, GPL, Apache) — Direct Downloads | Sanchaya',
+dirPage('/directory/open-source/', 'Free Open-Source Kannada Fonts — Direct Downloads | Sanchaya',
   'Free & Open-Source Kannada Fonts ಉಚಿತ ಮುಕ್ತ ಮೂಲ ಕನ್ನಡ ಫಾಂಟ್‌ಗಳು', 'Fonts under SIL OFL, GPL, Apache or similar licenses that permit free use and redistribution, with direct downloads on each page.', usable.filter(f => f.open), [
   ['Are these Kannada fonts free for commercial use?', 'Fonts under the SIL Open Font License, GPL or Apache licenses can be used commercially and redistributed, within each license\'s terms (for example, OFL fonts cannot be sold on their own). Each font page shows its exact license; read it before use.'],
   ['How do I download a free Kannada font?', 'Open a font from the list and press the Download button on its page. For the source and license text, use its repository link. Fonts that are not open source are in the <a href="/directory/commercial/">commercial directory</a> and link to their official source instead.'],
   ['Are these fonts Unicode?', 'Most are. Each page states the encoding. Legacy Nudi/Baraha fonts are not Unicode; see the <a href="/guides/nudi-vs-unicode-kannada-fonts/">Nudi vs Unicode guide</a>.'],
 ])
-dirPage('/directory/commercial/', 'Commercial, Proprietary & Third-Party Kannada Fonts Directory | Sanchaya',
+dirPage('/directory/commercial/', 'Commercial & Third-Party Kannada Fonts | Sanchaya',
   'Commercial & Foundry Kannada Fonts Directory', 'Proprietary, freeware and system Kannada typefaces. We index them with specimens and metadata but do not redistribute them: each page links to the official foundry or source for licensing and download.', usable.filter(f => !f.open))
 
 // home
@@ -337,8 +340,8 @@ const TOOLS = [
 const homeInfoBody = () => `<div class="container home-info">
 <section class="hi-intro">
   <img src="/img/sanchaya-logo.png" alt="Sanchaya" class="hi-logo">
-  <div><h1>ಕನ್ನಡ ಫಾಂಟ್‌ಗಳು — The Complete Kannada Font Index, Directory &amp; Type Foundry</h1>
-  <p lang="kn">ಸಂಚಯದ ಕನ್ನಡ ಫಾಂಟ್ ಸೂಚಿ: ${usable.length} ಕನ್ನಡ ಫಾಂಟ್ ಕುಟುಂಬಗಳನ್ನು ನೋಡಿ, ಪರೀಕ್ಷಿಸಿ, ಪರವಾನಗಿ ಮತ್ತು ಮೂಲ ತಿಳಿಯಿರಿ.</p>
+  <div><h1>Kannada Fonts: the complete index, with free downloads — ಕನ್ನಡ ಫಾಂಟ್‌ಗಳು <small>${STATS.families} font families · ${STATS.styles.toLocaleString('en')} font styles · ${STATS.open} free &amp; open-source</small></h1>
+  <p lang="kn">ಸಂಚಯದ ಕನ್ನಡ ಫಾಂಟ್ ಸೂಚಿ: ${STATS.families} ಕನ್ನಡ ಫಾಂಟ್ ಕುಟುಂಬಗಳನ್ನು ನೋಡಿ, ಪರೀಕ್ಷಿಸಿ, ಪರವಾನಗಿ ಮತ್ತು ಮೂಲ ತಿಳಿಯಿರಿ.</p>
   <p>Two things in one place: a searchable <strong>index of Kannada fonts</strong> (open-source, commercial, institutional and historical, each with its license, specimen and official source) and the <a href="/foundry/"><strong>Sanchaya Type Foundry</strong></a>, which publishes original and archival revival typefaces as open source.</p>
   <div class="hi-chips">${Object.entries(catInfo).map(([c, [en]]) => `<a href="/category/${c}/">${en}</a>`).join('')}<a href="/directory/open-source/">Free &amp; open-source fonts</a><a href="/directory/commercial/">Commercial &amp; foundry fonts</a><a href="/guides/nudi-vs-unicode-kannada-fonts/">Nudi vs Unicode guide</a></div></div>
 </section>
@@ -376,8 +379,8 @@ const homeInfoBody = () => `<div class="container home-info">
 const HOME_TABS = `<script>(function(){var t=document.querySelectorAll('.hi-tab'),p=document.querySelectorAll('.hi-panel');function show(id){p.forEach(function(x){x.hidden=x.id!=='hi-'+id});t.forEach(function(b){b.classList.toggle('active',b.dataset.panel===id)})}t.forEach(function(b){b.onclick=function(){show(b.dataset.panel)}});show('faq');
 document.querySelectorAll('.az-strip a').forEach(function(a){a.onclick=function(e){var el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}}})})()</script>`
 
-homeFragments({ url: '/', title: 'ಕನ್ನಡ ಫಾಂಟ್‌ಗಳು — The Complete Kannada Font Index, Directory & Type Foundry | Sanchaya',
-  description: `ಕನ್ನಡ ಫಾಂಟ್‌ಗಳು — the complete Kannada font index: ${usable.length} typefaces (open-source, commercial, institutional, historical) with licenses, specimens and official links, plus Sanchaya Type Foundry's original and revival fonts. Free open-source Kannada fonts with direct download; official download links for the rest.`,
+homeFragments({ url: '/', title: 'Kannada Fonts — Complete Index with Free Downloads | Sanchaya',
+  description: `ಕನ್ನಡ ಫಾಂಟ್‌ಗಳು — the complete Kannada font index: ${STATS.families} font families and ${STATS.styles.toLocaleString('en')} font styles from ${STATS.foundries} foundries and ${STATS.designers} designers, with licenses and live previews. ${STATS.open} families are free and open-source with direct download; the rest link to their official sources. Home of Sanchaya Type Foundry.`,
   crumbs: [['Home', '/']], image: '/assets/social/default.png',
   ld: [{ '@type': 'WebSite', name: 'ಫಾಂಟ್ಸ್ ಸಂಚಯ — Fonts Sanchaya', url: SITE + '/', inLanguage: ['kn', 'en'], publisher: { '@type': 'Organization', name: 'Sanchaya', url: 'https://sanchaya.org' } },
     { '@type': 'ItemList', itemListElement: usable.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + famUrl(f), name: f.name })) },
@@ -388,7 +391,7 @@ homeFragments({ url: '/', title: 'ಕನ್ನಡ ಫಾಂಟ್‌ಗಳು �
 const urls = [...new Set(pagesOut.map(p => p[0]))]
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${LASTMOD}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 write('family-map.json', JSON.stringify(Object.fromEntries(usable.map(f => [f.slug, f.key]))))
-write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /login\nDisallow: /logout\nDisallow: /api/\nDisallow: /getFonts\nDisallow: /export\nDisallow: /qa-report/\nDisallow: /submit-\n\nSitemap: ${SITE}/sitemap.xml\n`)
 
 console.log(`built ${usable.length} family pages, ${urls.length} URLs. skipped (no font file): ${skipped.join(', ') || 'none'}`)
 console.log('categories:', Object.keys(catInfo).map(c => `${c}=${withCat(c)}`).join(' '), '| non-unicode:', usable.filter(f => f.unicode !== true).map(f => f.key).join(', '))
