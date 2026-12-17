@@ -11,6 +11,8 @@ fontAdded.js
 fonts.json
 
 .DS_Store
+# macOS custom folder Icon\r files
+Icon[[:cntrl:]]
 bugReports.json
 server.log
 dist
