@@ -91,7 +91,7 @@ const crumbsLd = items => ({ '@type': 'BreadcrumbList', itemListElement: items.m
 const crumbsHtml = items => `<nav class="crumbs" aria-label="Breadcrumb">${items.map(([n, u], i) => i === items.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${u}">${esc(n)}</a>`).join(' › ')}</nav>`
 
 function seoHead({ url, title, description, image, ld = [], crumbs }) {
-  const img = SITE + (image || '/assets/social/default.png')
+  const img = SITE + (image || '/assets/social/default.png') + '?v=2'
   const graph = { '@context': 'https://schema.org', '@graph': [...ld, ...(crumbs && crumbs.length > 1 ? [crumbsLd(crumbs)] : [])] }
   return `<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -126,25 +126,48 @@ const card = f => `<li><a href="${famUrl(f)}"><img src="/assets/specimens/${f.sl
 const grid = list => `<ul class="grid">${list.map(card).join('')}</ul>`
 
 // ---------- specimens ----------
+// resvg's own shaping breaks Kannada conjuncts, so shape with HarfBuzz and draw the glyphs as paths.
+const hb = require('harfbuzzjs/hbjs.js')(new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(require.resolve('harfbuzzjs/hb.wasm')))))
+const hbFonts = new Map()
+const LATIN = { font: { loadSystemFonts: true, defaultFontFamily: 'DejaVu Sans' } }
+function knText(file, text, x, y, size, fill, maxWidth = 1070) {
+  if (!hbFonts.has(file)) {
+    const face = hb.createFace(hb.createBlob(new Uint8Array(fs.readFileSync(file))), 0)
+    hbFonts.set(file, { font: hb.createFont(face), upem: face.upem })
+  }
+  const { font, upem } = hbFonts.get(file)
+  const buf = hb.createBuffer()
+  buf.addText(text)
+  buf.guessSegmentProperties()
+  hb.shape(font, buf)
+  const glyphs = buf.json()
+  buf.destroy()
+  const scale = Math.min(size / upem, maxWidth / (glyphs.reduce((n, g) => n + g.ax, 0) || 1))
+  let pen = 0
+  const paths = glyphs.map(g => {
+    const d = g.g ? `<path transform="translate(${pen + g.dx} ${g.dy})" d="${font.glyphToPath(g.g)}"/>` : '' // .notdef: no tofu boxes
+    pen += g.ax
+    return d
+  }).join('')
+  return `<g fill="${fill}" transform="translate(${x} ${y}) scale(${scale} ${-scale})">${paths}</g>`
+}
 function specimen(f) {
   const kn = f.unicode
-  const fam = esc(f.cssFamily)
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#fff"/>
 <rect x="0" y="0" width="1200" height="14" fill="#4361ee"/>
-${kn ? `<text x="70" y="270" font-family="${fam}" font-size="130" fill="#111">ಕನ್ನಡ ಫಾಂಟ್</text>
-<text x="70" y="400" font-family="${fam}" font-size="78" fill="#333">ಅ ಆ ಇ ಈ ಉ ಊ ಕ ಖ ಗ ಘ</text>` : ''}
+${kn ? knText(f.file, 'ಕನ್ನಡ ಫಾಂಟ್', 70, 270, 130, '#111') + knText(f.file, 'ಅ ಆ ಇ ಈ ಉ ಊ ಕ ಖ ಗ ಘ', 70, 400, 78, '#333') : ''}
 <text x="70" y="${kn ? 500 : 300}" font-family="sans-serif" font-size="64" font-weight="700" fill="#4361ee">${esc(f.name)}</text>
 <text x="70" y="${kn ? 560 : 360}" font-family="sans-serif" font-size="30" fill="#555">Kannada font · fonts.sanchaya.net</text></svg>`
-  const png = new Resvg(svg, { font: { fontFiles: f.file ? [f.file] : [], loadSystemFonts: true, defaultFontFamily: 'DejaVu Sans' } }).render().asPng()
+  const png = new Resvg(svg, LATIN).render().asPng()
   write(`assets/specimens/${f.slug}.png`, png)
 }
 
 function glyphSheet(f) {
   const rows = f.unicode ? [VOWELS, CONS.split(' ').slice(0, 17).join(' '), CONS.split(' ').slice(17).join(' '), 'ಕನ್ನಡ ನಾಡು ನುಡಿ ೧೨೩೪೫೬೭೮೯೦'] : []
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${120 + rows.length * 110}"><rect width="100%" height="100%" fill="#fff"/>` +
-    rows.map((r, i) => `<text x="40" y="${90 + i * 110}" font-family="${esc(f.cssFamily)}" font-size="64" fill="#111">${r}</text>`).join('') +
+    rows.map((r, i) => knText(f.file, r, 40, 90 + i * 110, 64, '#111', 1120)).join('') +
     `<text x="40" y="${100 + rows.length * 110}" font-family="sans-serif" font-size="26" fill="#777">${esc(f.name)} · glyph sheet rendered at build time</text></svg>`
-  write(`assets/specimens/${f.slug}-glyphs.png`, new Resvg(svg, { font: { fontFiles: [f.file], loadSystemFonts: true, defaultFontFamily: 'DejaVu Sans' } }).render().asPng())
+  write(`assets/specimens/${f.slug}-glyphs.png`, new Resvg(svg, LATIN).render().asPng())
 }
 
 // ---------- build ----------
@@ -153,11 +176,11 @@ fs.rmSync(DIST, { recursive: true, force: true })
 {
   const kn = findFontFiles(path.join(FONTS, 'NotoSansKannada-Unhinted')).filter(f => /NotoSansKannada-(Bold|Regular)\.ttf$/.test(f))
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#1a1a2e"/><rect x="0" y="0" width="14" height="630" fill="#4361ee"/>
-<text x="80" y="270" font-family="Noto Sans Kannada" font-weight="700" font-size="120" fill="#fff">ಕನ್ನಡ ಫಾಂಟ್‌ಗಳು</text>
-<text x="80" y="390" font-family="sans-serif" font-weight="700" font-size="58" fill="#fff">The Complete Kannada Font Index</text>
+${knText(kn.find(f => f.endsWith('Bold.ttf')), 'ಕನ್ನಡ ಫಾಂಟ್‌ಗಳು', 80, 270, 120, '#fff')}
+<text x="80" y="390" font-family="sans-serif" font-weight="700" font-size="48" fill="#fff">The Complete Kannada Font Index</text>
 <text x="80" y="460" font-family="sans-serif" font-size="38" fill="#c8d0ff">Directory &amp; Type Foundry</text>
 <text x="80" y="560" font-family="sans-serif" font-size="32" fill="#9db0ff">fonts.sanchaya.net · Sanchaya</text></svg>`
-  write('assets/social/default.png', new Resvg(svg, { font: { fontFiles: kn, loadSystemFonts: true, defaultFontFamily: 'DejaVu Sans' } }).render().asPng())
+  write('assets/social/default.png', new Resvg(svg, LATIN).render().asPng())
 }
 
 const VOWELS = 'ಅ ಆ ಇ ಈ ಉ ಊ ಋ ಎ ಏ ಐ ಒ ಓ ಔ ಅಂ ಅಃ', CONS = 'ಕ ಖ ಗ ಘ ಙ ಚ ಛ ಜ ಝ ಞ ಟ ಠ ಡ ಢ ಣ ತ ಥ ದ ಧ ನ ಪ ಫ ಬ ಭ ಮ ಯ ರ ಲ ವ ಶ ಷ ಸ ಹ ಳ'

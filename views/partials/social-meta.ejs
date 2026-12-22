@@ -1,5 +1,5 @@
 <%# Link-preview tags (description, canonical, Open Graph, Twitter card). `social` = {title, description, url, image?, noindex?} from index.js %>
-<% if (typeof social !== 'undefined' && social) { var img = social.image || 'https://fonts.sanchaya.net/assets/social/default.png'; %>
+<% if (typeof social !== 'undefined' && social) { var img = social.image || 'https://fonts.sanchaya.net/assets/social/default.png?v=2'; %>
 <meta name="description" content="<%= social.description %>">
 <link rel="canonical" href="<%= social.url %>">
 <% if (social.noindex) { %><meta name="robots" content="noindex,follow"><% } %>

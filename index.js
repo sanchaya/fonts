@@ -457,7 +457,7 @@ router.get('/font/:family/:font', async (req,res) => {
             title: `${fontTitle} — Kannada Font | ಫಾಂಟ್ಸ್ ಸಂಚಯ`,
             description: `${famName} Kannada font: glyph inspector, OpenType features and rendering QA.${fontMetadata.author ? ' Designer: ' + fontMetadata.author + '.' : ''}${fontMetadata.license ? ' License: ' + fontMetadata.license + '.' : ''}`,
             url: SITE_URL + '/family/' + encodeURIComponent(param.family),
-            image: staticFamily ? SITE_URL + '/assets/specimens/' + seoSlug(param.family) + '.png' : undefined,
+            image: staticFamily ? SITE_URL + '/assets/specimens/' + seoSlug(param.family) + '.png?v=2' : undefined,
             imageAlt: `${famName} Kannada font specimen preview`
         },
         font:font,
