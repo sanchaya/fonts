@@ -153,7 +153,7 @@ var appendCard = (res) => {
         appender += '<a href="/family/'+res.data[i].link+'"><div class="font"><div class="header"><h4 class="family-name">'+res.data[i].family+'</h4>'+authorInfo+'<span class="'+licenseClass+'">'+licenseLabel+'</span>'+qualityBadge+'<span class="n-styles">'+res.data[i].styles+' styles</span></div><div class="font-text" style="font-family:\''+res.data[i].font+'\', recursive;">Almost before we know it, we had left the ground</div></div></a>'
     }
     if(!isLastPage)
-        appender += "<div id='loading-gif'><img src='/img/loading.gif'/></div>"
+        appender += "<div id='loading-gif'><img src='/img/loading.gif' alt='Loading'/></div>"
     $('.fonts-cnt').append(appender)
     
     // font container ripple effect

@@ -2205,3 +2205,6 @@ a.hi-tool:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-2
 .home-hero h1 { font-size: 1.5rem; margin: 0 0 4px; color: var(--text-color1); font-weight: 600; }
 .home-hero p { margin: 0; color: var(--span-color); }
 .font .header h4 { padding-right: 56px; }
+
+/* off-screen cards are not rendered, so their fonts are not downloaded until scrolled to */
+.font { content-visibility: auto; contain-intrinsic-size: auto 225px; }

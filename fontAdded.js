@@ -131,7 +131,7 @@ var fontInitialize = () =>{
             if (!generated_css_entries[font_family_link]) {
                 generated_css_entries[font_family_link] = ''
             }
-            generated_css_entries[font_family_link] += '@font-face {\n\tfont-family: "'+font_name+'";\n\tsrc: url("'+font_address+'");\n\n}'
+            generated_css_entries[font_family_link] += '@font-face {\n\tfont-display: swap;\n\tfont-family: "'+font_name+'";\n\tsrc: url("'+font_address+'");\n\n}'
         }
     }
 

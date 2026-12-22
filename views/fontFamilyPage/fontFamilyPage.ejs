@@ -65,7 +65,7 @@
     </div>
     <div class="weight-slider-container">
       <span class="weight-label">Weight</span>
-      <input type="range" min="400" max="900" value="700" class="weight-slider" id="weightSlider">
+      <input type="range" min="400" max="900" value="700" class="weight-slider" id="weightSlider" aria-label="Font weight">
       <span class="weight-value" id="weightValue">700</span>
     </div>
   </div>
@@ -78,12 +78,12 @@
   
   <div class="input-section sentence-input active">
     <div class="field-wrapper">
-      <input type="text" maxlength="100" autocomplete="off" class="kan-ime" id="type-text">
+      <input type="text" maxlength="100" autocomplete="off" class="kan-ime" id="type-text" aria-label="Preview text">
       <div class="field-placeholder"><span>Type Text</span></div>
     </div>
     <div id="slider-align">
       <div class="slidecontainer">
-        <input type="range" min="8" max="100" value="50" name="range" class="slider" id="myRange">
+        <input type="range" min="8" max="100" value="50" name="range" class="slider" id="myRange" aria-label="Font size">
         <output onforminput="value = range.valueAsNumber;"></output>
       </div>
     </div>

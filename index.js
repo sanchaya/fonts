@@ -359,6 +359,8 @@ app.use((req, res, next) => {
 
 app.use(router)
 
+// font files rarely change: let browsers keep them a week instead of re-checking on every visit
+app.use('/Fonts', express.static(path.join(__dirname, 'static', 'Fonts'), { maxAge: '7d' }))
 app.use(express.static(path.join(__dirname,'static')))
 
 app.use('/engine-inspector', express.static(path.join(__dirname, 'engine-inspector', 'public')))
