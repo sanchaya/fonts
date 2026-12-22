@@ -872,7 +872,8 @@ router.get('/admin/font/:family', requireAdmin, (req, res) => {
 router.post('/admin/font/:family', requireAdmin, (req, res) => {
     const { author, license, source, foundry, description } = req.body
     const metadata = loadMetadata()
-    metadata[req.params.family] = { author, license, source, foundry, description }
+    // merge: the form only edits these five; keep collections and anything else on the entry
+    metadata[req.params.family] = { ...metadata[req.params.family], author, license, source, foundry, description }
     saveMetadata(metadata)
     res.redirect('/admin')
 })

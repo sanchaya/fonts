@@ -186,6 +186,7 @@
                 <label>License</label>
                 <select name="license">
                     <option value="">Select License</option>
+                    <% if (fontMeta.license && !['SIL Open Font License 1.1', 'Apache License 2.0', 'MIT License', 'Ubuntu Font License', 'Proprietary', 'Unknown'].includes(fontMeta.license)) { %><option value="<%= fontMeta.license %>" selected><%= fontMeta.license %></option><% } %>
                     <option value="SIL Open Font License 1.1" <%= fontMeta.license === 'SIL Open Font License 1.1' ? 'selected' : '' %>>SIL Open Font License 1.1 (OFL)</option>
                     <option value="Apache License 2.0" <%= fontMeta.license === 'Apache License 2.0' ? 'selected' : '' %>>Apache License 2.0</option>
                     <option value="MIT License" <%= fontMeta.license === 'MIT License' ? 'selected' : '' %>>MIT License</option>

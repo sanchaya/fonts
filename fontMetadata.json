@@ -280,7 +280,7 @@
   },
   "Murty-Kannada": {
     "author": "Murty Classical Library of India",
-    "license": "SIL Open Font License 1.1",
+    "license": "Non-commercial use only",
     "source": "",
     "foundry": "Murty Classical Library",
     "description": "A font designed for scholarly publications of classical Kannada texts."
@@ -371,7 +371,7 @@
   },
   "Raavi": {
     "author": "Punjabi University",
-    "license": "SIL Open Font License 1.1",
+    "license": "Proprietary (Microsoft)",
     "source": "",
     "foundry": "Punjabi University",
     "description": "A Unicode Kannada font originally from Punjabi University."
