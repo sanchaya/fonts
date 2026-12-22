@@ -518,3 +518,6 @@ button[type="submit"]:hover {
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 10px;
 }
+
+/* closed side menu must not take keyboard focus; the delay keeps the slide-out animation */
+.slide-menu:not(.open) { visibility: hidden; transition: transform 0.3s ease, visibility 0s 0.3s; }

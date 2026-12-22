@@ -1105,11 +1105,11 @@ nav {
 
 .font .header > :nth-child(2) {
   font-size: small;
-  color: var(--border-color);
+  color: var(--span-color);
 }
 
 .font .header .n-styles {
-    color: var(--border-color);
+    color: var(--span-color);
     position: absolute;
     top: 0;
     right: 0;
@@ -1251,7 +1251,10 @@ body.dark .font .header .license-proprietary {
     display: none;
   }
   .toolbar-type-box {
-    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 4px 10px;
+    border-top: 1px solid var(--border-color);
   }
 }
 
@@ -2197,3 +2200,8 @@ a.hi-tool:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-2
 .seo-wrap .grid span.badge { display: inline-block; margin: 4px 0 2px; color: inherit; }
 .seo-wrap .grid span.b-external { color: #b26a00; } .seo-wrap .grid span.b-open, .seo-wrap .grid span.b-sanchaya { color: #1e8e3e; }
 .seo-wrap .crumbs a, .seo-wrap .crumbs span { margin: 0 3px; } .seo-wrap .crumbs > :first-child { margin-left: 0; }
+
+.home-hero { text-align: center; margin-top: 18px; }
+.home-hero h1 { font-size: 1.5rem; margin: 0 0 4px; color: var(--text-color1); font-weight: 600; }
+.home-hero p { margin: 0; color: var(--span-color); }
+.font .header h4 { padding-right: 56px; }

@@ -108,6 +108,7 @@ function seoHead({ url, title, description, image, ld = [], crumbs }) {
 const homeFragments = opts => {
   write('_home/head.html', seoHead(opts))
   write('_home/az.html', opts.az)
+  write('_home/hero.html', `<div class="container home-hero"><h1>Kannada Fonts — ಕನ್ನಡ ಫಾಂಟ್‌ಗಳು</h1><p>Type your own text below to see it in every font. ${STATS.families} families · ${STATS.styles.toLocaleString('en')} styles · ${STATS.open} free &amp; open-source.</p></div>`)
   write('_home/body.html', opts.body + (opts.script || '')) // styled by static/css/home.css (app theme variables)
 }
 
@@ -193,6 +194,22 @@ for (const [cat, [en, kn, blurb]] of Object.entries(catInfo)) {
     ld: [{ '@type': 'CollectionPage', name: en, url: SITE + url, inLanguage: ['kn', 'en'], mainEntity: { '@type': 'ItemList', itemListElement: list.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + famUrl(f) })) } }],
     body: `<h1>${en} <small lang="kn">${kn}</small></h1><p>${blurb}</p><p>${list.length} families:</p>${grid(list)}` })
 }
+
+// Nudi download guide: points to the publisher; no file of ours is offered here
+const NUDI_URL = '/guides/nudi-kannada-font-download/'
+pagesOut.push([NUDI_URL, 0.7])
+page({ url: NUDI_URL, crumbs: [['Home', '/'], ['Nudi Kannada font download', NUDI_URL]],
+  title: 'Nudi Kannada Font Download — Official Source | Sanchaya',
+  description: 'Where to download Nudi Kannada fonts (ನುಡಿ ಫಾಂಟ್): the official publisher, what Nudi is, how to convert Nudi text to Unicode, and free Unicode Kannada fonts.',
+  ld: [{ '@type': 'Article', headline: 'Nudi Kannada font download', inLanguage: ['en', 'kn'], author: { '@type': 'Organization', name: 'Sanchaya' }, dateModified: LASTMOD, mainEntityOfPage: SITE + NUDI_URL }],
+  body: `<h1>Nudi Kannada font download <small lang="kn">ನುಡಿ ಕನ್ನಡ ಫಾಂಟ್ ಡೌನ್‌ಲೋಡ್</small></h1>
+<p>Nudi is Kannada typing software and fonts published by Kannada Ganaka Parishat (ಕನ್ನಡ ಗಣಕ ಪರಿಷತ್ತು) with support from the Government of Karnataka. Download it from the publisher:</p>
+<p><a class="btn" href="https://kagapa.in/" rel="noopener">Kannada Ganaka Parishat — kagapa.in</a></p>
+<h2>Before you install</h2>
+<p>Classic Nudi fonts are not Unicode: they show Kannada only where that font is installed, and copied text turns into Latin characters. For web pages, phones and documents you share, use a Unicode font.</p>
+<ul><li><a href="https://converter.sanchaya.net">Convert Nudi or Baraha text to Unicode</a></li>
+<li><a href="/directory/open-source/">Free and open-source Kannada fonts</a></li>
+<li><a href="/guides/nudi-vs-unicode-kannada-fonts/">Nudi vs Unicode explained</a></li></ul>` })
 
 // guide
 page({ url: '/guides/nudi-vs-unicode-kannada-fonts/', crumbs: [['Home', '/'], ['Guides', '/guides/nudi-vs-unicode-kannada-fonts/'], ['Nudi vs Unicode', '/guides/nudi-vs-unicode-kannada-fonts/']],
@@ -340,10 +357,10 @@ const TOOLS = [
 const homeInfoBody = () => `<div class="container home-info">
 <section class="hi-intro">
   <img src="/img/sanchaya-logo.png" alt="Sanchaya" class="hi-logo">
-  <div><h1>Kannada Fonts: the complete index, with free downloads — ಕನ್ನಡ ಫಾಂಟ್‌ಗಳು <small>${STATS.families} font families · ${STATS.styles.toLocaleString('en')} font styles · ${STATS.open} free &amp; open-source</small></h1>
+  <div><h2>About this index</h2>
   <p lang="kn">ಸಂಚಯದ ಕನ್ನಡ ಫಾಂಟ್ ಸೂಚಿ: ${STATS.families} ಕನ್ನಡ ಫಾಂಟ್ ಕುಟುಂಬಗಳನ್ನು ನೋಡಿ, ಪರೀಕ್ಷಿಸಿ, ಪರವಾನಗಿ ಮತ್ತು ಮೂಲ ತಿಳಿಯಿರಿ.</p>
   <p>Two things in one place: a searchable <strong>index of Kannada fonts</strong> (open-source, commercial, institutional and historical, each with its license, specimen and official source) and the <a href="/foundry/"><strong>Sanchaya Type Foundry</strong></a>, which publishes original and archival revival typefaces as open source.</p>
-  <div class="hi-chips">${Object.entries(catInfo).map(([c, [en]]) => `<a href="/category/${c}/">${en}</a>`).join('')}<a href="/directory/open-source/">Free &amp; open-source fonts</a><a href="/directory/commercial/">Commercial &amp; foundry fonts</a><a href="/guides/nudi-vs-unicode-kannada-fonts/">Nudi vs Unicode guide</a></div></div>
+  <div class="hi-chips">${Object.entries(catInfo).map(([c, [en]]) => `<a href="/category/${c}/">${en}</a>`).join('')}<a href="/directory/open-source/">Free &amp; open-source fonts</a><a href="/directory/commercial/">Commercial &amp; foundry fonts</a><a href="/guides/nudi-vs-unicode-kannada-fonts/">Nudi vs Unicode guide</a><a href="/guides/nudi-kannada-font-download/">Nudi font download</a></div></div>
 </section>
 
 <section class="hi-section" id="az-index">

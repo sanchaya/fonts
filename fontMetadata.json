@@ -193,6 +193,8 @@
     "description": "A pixel style Kannada font designed for digital displays and retro styling."
   },
   "Karnata-Bandipur": {
+    "cdn": true,
+    "cdnName": "Karnata Bandipur",
     "author": "Arun C Kallappanavar",
     "license": "SIL Open Font License 1.1",
     "source": "https://github.com/sanchaya/karnata-bandipur",
@@ -201,6 +203,8 @@
     "collections": ["sanchaya"]
   },
   "Karnata-F-Kittel-Font": {
+    "cdn": true,
+    "cdnName": "Karnata F Kittel",
     "author": "Prashant Pandit (Project Head), Sachin Shetty (Graphics), Satish A.G. (Technical)",
     "license": "SIL Open Font License 1.1",
     "source": "https://github.com/sanchaya/karnata-f-kittel-font",
@@ -482,6 +486,8 @@
     "description": "A Unicode Kannada font designed by Microsoft for UI and screen use."
   },
   "KarnataGTN": {
+    "cdn": true,
+    "cdnName": "Karnata GTN",
     "author": "Arun C Kallappanavar",
     "license": "SIL Open Font License 1.1",
     "source": "https://github.com/sanchaya/karnata-gtn-typeface",
@@ -490,6 +496,8 @@
     "collections": ["sanchaya"]
   },
   "Karnata-German-Mission-Press": {
+    "cdn": true,
+    "cdnName": "Karnata German Mission Press",
     "author": "Arun C Kallappanavar",
     "license": "SIL Open Font License 1.1",
     "source": "https://github.com/sanchaya/karnata-german-mission-press-typeface",
@@ -498,6 +506,8 @@
     "collections": ["sanchaya", "print-era"]
   },
   "Karnata-Wesleyan-Mission-Press": {
+    "cdn": true,
+    "cdnName": "Karnata Wesleyan Mission Press",
     "author": "Arun C Kallappanavar",
     "license": "SIL Open Font License 1.1",
     "source": "https://github.com/sanchaya/karnata-wesleyan-mission-press-typeface",

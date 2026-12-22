@@ -705,7 +705,8 @@ router.get('/', (req,res) => {
         page:pag,
         seoHead: seoFragment('head.html'),
         seoBody: seoFragment('body.html'),
-        seoAz: seoFragment('az.html')
+        seoAz: seoFragment('az.html'),
+        seoHero: seoFragment('hero.html')
     }
     res.render('home',parsingData)
 })

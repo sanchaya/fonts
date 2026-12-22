@@ -1,8 +1,9 @@
+<%- typeof seoHero !== 'undefined' ? seoHero : '' %>
 <div class="container" id="sticky-toolbar">
     <div class="toolbar">
         <div class="toolbar-search-box">
             <i class="fa fa-search"></i>
-            <input type="search" placeholder="Search here..." class="search">
+            <input type="search" placeholder="Search here..." class="search" aria-label="Search fonts">
             <i class="fa fa-times fa-lg"></i>
         </div>
         <div class="toolbar-type-box">
@@ -16,7 +17,7 @@
                 <a>Numerals</a>
                 </div>
             </div>
-            <input type="text" class="type" id='type' placeholder="Type something...">
+            <input type="text" class="type" id='type' placeholder="Type something..." aria-label="Preview text">
         </div>
         <div class="toolbar-slider-box">
             <div class="dropdown">
@@ -36,7 +37,7 @@
                     <a>280</a>
                 </div>
             </div>
-            <input type="range" min="8" max="300" name="range" class="font-increaser">
+            <input type="range" min="8" max="300" name="range" class="font-increaser" aria-label="Preview font size">
         </div>
         <div class="toolbar-refresh-box">
             <!-- <i class="fa fa-refresh fa-lg"></i> -->
