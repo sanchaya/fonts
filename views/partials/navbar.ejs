@@ -72,8 +72,15 @@
 
 <%# Top-bar menus: open on click as well as hover (hover is handled in main.css). Self-contained so every page gets it. %>
 <style>.menu-items .dropdown.open > .dropdown-content{display:block}</style>
-<script>
+<script data-cfasync="false">
 (function () {
+    // data-cfasync: run now, not when Cloudflare Rocket Loader gets to it
+    document.querySelectorAll('.hamburger-icon, .slide-menu .close-btn, .slide-menu-baner .gap-filler').forEach(function (el) {
+        el.addEventListener('click', function () {
+            document.querySelector('.slide-menu').classList.toggle('open')
+            document.querySelector('.slide-menu-baner').classList.toggle('open')
+        })
+    })
     var drops = document.querySelectorAll('.menu-items .dropdown')
     function closeAll(except) { drops.forEach(function (d) { if (d !== except) d.classList.remove('open') }) }
     drops.forEach(function (d) {

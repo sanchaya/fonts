@@ -1259,10 +1259,6 @@ body.dark .font .header .license-proprietary {
 }
 
 @media only screen and (max-width: 400px) {
-  .slide-menu.open {
-    width: 100%;
-  }
-
   /* customizing */
   .customizing {
     display: none;

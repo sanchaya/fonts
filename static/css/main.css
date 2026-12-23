@@ -538,5 +538,6 @@ button[type="submit"]:hover {
   body .nav-container .nav-pills { flex-wrap: nowrap; overflow-x: auto; }
   body .paragraph-wrapper .input-row { grid-template-columns: 1fr; gap: 8px; }
   body .ei-controls { grid-template-columns: 1fr !important; } /* overrides an inline style */
-  body .slide-menu { overflow-y: auto; }
+  body .slide-menu { overflow-y: auto; max-width: 85vw; } /* a drawer, with room to tap outside and close */
+  body nav .right-nav { z-index: 10001; } /* the centred logo block is z 10001 and covered the menu button */
 }

@@ -1,6 +1,5 @@
 $(document).ready(function () {
     //main function
-    $(".right-nav > *").click(clickedForRipple);
     $('.slide-menu .slide-menu-item li').click(clickedForRipple);
     $('.dropbtn').not('.menu-items .dropbtn').click(clickedForDropdown) // top-bar menus open on CSS hover, not click
     
@@ -10,9 +9,6 @@ $(document).ready(function () {
     //toggle of dark-light mode
     $('#dark-light-toggle').change(toggleDarkLight)
 
-    $('.hamburger-icon').click(slideMenuClick)
-    $('.slide-menu .close-btn').click(slideMenuClick)
-    $('.slide-menu-baner .gap-filler').click(slideMenuClick)
 
     // Ensure center-nav logo click navigates to home on mobile
     $('.center-nav a').on('click touchend', function(e) {
@@ -556,21 +552,6 @@ function clickedForDropdown(e) {
         top: y + 'px',
         left: x + 'px'
     }).addClass("rippleEffect");
-}
-
-function slideMenuClick(){
-    const slide_menu = $('.slide-menu')
-    if(slide_menu.hasClass('open')){
-        slide_menu.removeClass('open')
-        slide_menu.parent().removeClass('open')
-        //slide_menu.siblings().css('flex-grow', '0')
-        //slide_menu.parent().css('width', 'auto')
-    }else{
-        slide_menu.addClass('open')
-        slide_menu.parent().addClass('open')
-        //slide_menu.siblings().css('flex-grow', '1')
-        //slide_menu.parents().css('width', '100%')
-    }
 }
 
 function toggleDarkLight(){
