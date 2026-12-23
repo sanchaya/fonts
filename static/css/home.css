@@ -69,7 +69,7 @@ body {
 .slide-menu-baner {
   height: 100%;
   display: flex;
-  z-index: 2000;
+  z-index: 10002;
   position: fixed;
   top: 0;
   left: 0;

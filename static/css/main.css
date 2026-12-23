@@ -78,7 +78,7 @@ body {
   .slide-menu-baner {
     height: 100%;
     display: flex;
-    z-index: 2000;
+    z-index: 10002;
     position: fixed;
     top: 0;
     left: 0;
@@ -521,3 +521,22 @@ button[type="submit"]:hover {
 
 /* closed side menu must not take keyboard focus; the delay keeps the slide-out animation */
 .slide-menu:not(.open) { visibility: hidden; transition: transform 0.3s ease, visibility 0s 0.3s; }
+
+/* ========== PHONES ========== */
+/* "body" prefix: these must win over home.css / style.css, which load after this file */
+@media only screen and (max-width: 768px) {
+  /* under 16px, iPhones zoom the page when a field is tapped */
+  body input:not([type=range]):not([type=checkbox]):not([type=radio]), body select, body textarea { font-size: 16px !important; }
+  body input[type=file] { max-width: 100%; box-sizing: border-box; }
+  body .support-long { display: none; }
+  body .seo-wrap table { display: block; overflow-x: auto; }
+  body .seo-wrap table { font-size: 12.5px; }
+  body .seo-wrap th, body .seo-wrap td { padding: 8px 5px; white-space: normal; }
+  body .font-item { padding: 16px; }
+  body .font-item-content { flex-direction: column; align-items: stretch; gap: 12px; }
+  body .font-action { text-align: center; }
+  body .nav-container .nav-pills { flex-wrap: nowrap; overflow-x: auto; }
+  body .paragraph-wrapper .input-row { grid-template-columns: 1fr; gap: 8px; }
+  body .ei-controls { grid-template-columns: 1fr !important; } /* overrides an inline style */
+  body .slide-menu { overflow-y: auto; }
+}

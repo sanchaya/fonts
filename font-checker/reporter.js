@@ -81,6 +81,11 @@ function buildBody(report, diff = null, fontUrl = null, inline = false, noHeader
   .qa-score-bar { height: 100%; border-radius: 4px; background: ${gradeColor}; }
   .qa-score-val { font-size: 12px; font-weight: 600; min-width: 32px; text-align: right; }
 
+  @media (max-width: 600px) {
+    .qa-score-card { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 16px; }
+    .qa-score-breakdown { min-width: 0; justify-self: stretch; }
+  }
+
   .qa-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
     border-radius: 20px; font-size: 13px; font-weight: 600; }
   .qa-badge-error { background: var(--fail-bg); color: var(--fail); }

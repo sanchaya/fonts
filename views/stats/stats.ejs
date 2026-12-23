@@ -200,14 +200,18 @@
                 grid-template-columns: 1fr;
             }
             
-            .progress-item {
-                flex-direction: column;
-                align-items: stretch;
+            /* stacking these gave the bars zero height */
+            .progress-label {
+                width: 90px;
             }
             
-            .progress-label, .progress-percent {
-                width: auto;
-                text-align: left;
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            
+            .stat-card {
+                padding: 16px 8px;
             }
         }
     </style>
