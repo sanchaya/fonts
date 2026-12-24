@@ -48,7 +48,7 @@
 <div class="container">
     <div class="additional-toolbar">
         <div id="category-dropdown" class="dropdown">
-            <button class="dropbtn"><span class="dropbtn-span">Categories</span> <i class="fas fa-caret-down"></i></button>
+            <button class="dropbtn"><i class="fas fa-shapes filter-icon" aria-hidden="true"></i><span class="dropbtn-span">Categories</span> <i class="fas fa-caret-down"></i></button>
             <div class="dropdown-content">
             <!-- <a href="#">Link 1</a>
             <a href="#">Link 2</a>
@@ -81,14 +81,14 @@
             </div>
         </div>
         <div id="language" class="dropdown">
-            <button class="dropbtn"><span class="dropbtn-span">Language</span> <i class="fas fa-caret-down"></i></button>
+            <button class="dropbtn"><i class="fas fa-language filter-icon" aria-hidden="true"></i><span class="dropbtn-span">Language</span> <i class="fas fa-caret-down"></i></button>
             <div class="dropdown-content">
             <a class="selected">All Languages</a>
             <a>Kannada</a>
             </div>
         </div>
         <div id="font-properties" class="dropdown">
-            <button class="dropbtn"><span class="dropbtn-span">Font properties</span> <i class="fas fa-caret-down"></i></button>
+            <button class="dropbtn"><i class="fas fa-sliders-h filter-icon" aria-hidden="true"></i><span class="dropbtn-span">Font properties</span> <i class="fas fa-caret-down"></i></button>
             <div class="dropdown-content">
                 <label class="font-property">Number of styles
                     <!-- <span class="font-prop-head">Number of styles</span> -->
@@ -119,7 +119,7 @@
             </div>
         </div>
         <div class="dropdown" id="license-filter" style="display: inline-block !important;">
-            <button class="dropbtn"><span class="dropbtn-span" id="license-dropbtn-span">License</span> <i class="fas fa-caret-down"></i></button>
+            <button class="dropbtn"><i class="fas fa-balance-scale filter-icon" aria-hidden="true"></i><span class="dropbtn-span" id="license-dropbtn-span">License</span> <i class="fas fa-caret-down"></i></button>
             <div class="dropdown-content">
             <a class="selected">All Licenses</a>
             <a>Open Source (OFL)</a>
@@ -128,7 +128,7 @@
             </div>
         </div>
         <button class="random-fonts-btn" id="random-fonts-btn" title="Show random fonts" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important;">
-            <i class="fas fa-random"></i> Random
+            <i class="fas fa-random" aria-hidden="true"></i> <span>Random</span>
         </button>
     </div>        
 </div>
@@ -180,7 +180,7 @@
                 </div>
             </div>
             <div class="customizing">
-                <input type="checkbox" name="grid-or-cart" id="grid-or-cart" checked>
+                <input type="checkbox" name="grid-or-cart" id="grid-or-cart">
                 <div>
                     <i class="fas fa-th"></i>
                     <i class="fas fa-list"></i>
@@ -188,7 +188,14 @@
             </div>
         </div>
     </div>
-    <div class="fonts-cnt list">
+    <div class="fonts-cnt">
+        <script data-cfasync="false">
+            // list view by default on phones only; wider screens start in the grid
+            if (matchMedia('(max-width: 600px)').matches) {
+                document.getElementById('grid-or-cart').checked = true
+                document.currentScript.parentNode.classList.add('list')
+            }
+        </script>
         <!-- <a href="https://facebook.com">
             <div class="font">
                 <div class="header">

@@ -2204,3 +2204,24 @@ a.hi-tool:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-2
 
 /* off-screen cards are not rendered, so their fonts are not downloaded until scrolled to */
 .font { content-visibility: auto; contain-intrinsic-size: auto 225px; }
+
+/* Filters: icons only show on phones, where the five buttons sit in one row */
+.filter-icon { display: none; pointer-events: none; } /* a tap on the icon must count as a tap on the button */
+
+@media only screen and (max-width: 600px) {
+  body .container > .additional-toolbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; position: relative; }
+  body .container > .additional-toolbar > * { margin: 0 !important; min-width: 0; }
+  body .additional-toolbar > .dropdown,
+  body #license-filter { position: static; } /* menus span the whole row, so none runs off screen */
+  body .additional-toolbar > .dropdown > .dropdown-content { left: 0; right: 0; top: 100%; }
+  body .container > .additional-toolbar > .dropdown > .dropbtn,
+  body .container > .additional-toolbar > .random-fonts-btn {
+    display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    width: 100%; height: 58px; padding: 4px 1px; border-radius: 12px; font-size: 10.5px; line-height: 1.15; z-index: auto !important;
+  }
+  body .additional-toolbar .dropbtn-span { max-width: 100%; max-height: 2.3em; overflow: hidden; }
+  body .additional-toolbar .filter-icon { display: block; font-size: 16px; }
+  body .additional-toolbar .random-fonts-btn > i { font-size: 16px; }
+  body .additional-toolbar .fa-caret-down,
+  body .additional-toolbar .fa-caret-up { display: none; }
+}

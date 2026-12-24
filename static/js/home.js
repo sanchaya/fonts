@@ -490,7 +490,7 @@ function intersectionObserverForSticky(){
 }
 
 function caret_align(item){
-    let icon_change = $('i',item)
+    let icon_change = $('i.fa-caret-down, i.fa-caret-up',item)
     icon_change.attr('class', 'fas fa-caret-up')
     // let icon_changable = false
     // if(icon_change.attr('class') == "fas fa-caret-down")
@@ -703,7 +703,7 @@ document.addEventListener('click', function(e){
 function reloadAllDropdown(){
     // skip the top-bar menus: an inline display:none here would permanently override their :hover rule
     $('.dropdown-content').not('.menu-items .dropdown-content').css('display', 'none')
-    $('.dropbtn i').not('.menu-items .dropbtn i').attr('class','fas fa-caret-down')
+    $('.dropbtn i.fa-caret-up').not('.menu-items .dropbtn i').attr('class','fas fa-caret-down')
 }
 
 // Contribution popup functionality (vachana.sanchaya.net style)

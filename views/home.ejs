@@ -31,6 +31,7 @@
         <%- include('aboutUs/aboutUs') %>
     <% } else { %>
         <%- include('home/home') %>
+        <%- include('partials/cdn-note') %>
         <% if (typeof seoBody !== 'undefined') { %><%- seoBody %><% } %>
     <% } %>
 
