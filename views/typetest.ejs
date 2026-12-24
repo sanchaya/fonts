@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kannada Type Tester — ಫಾಂಟ್ಸ್ ಸಂಚಯ</title>
+    <%- include('partials/social-meta') %>
+    <link rel="icon" type="image/png" href="/img/favicon-32x32.png">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <style>
+        body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; margin: 0; padding: 0; overflow: hidden; }
+        .typetest-frame { flex: 1; min-height: 0; width: 100%; border: 0; }
+    </style>
+</head>
+<body>
+    <%- include('partials/navbar') %>
+    <h1 class="sr-only">Kannada Type Tester</h1>
+    <iframe class="typetest-frame" title="Kannada Type Tester" allow="clipboard-write; local-fonts"></iframe>
+    <script data-cfasync="false">
+        // pass shared-link settings (#font=…&size=…) through to the tester
+        document.querySelector('.typetest-frame').src = '/typetest/index.html' + location.search + location.hash
+    </script>
+</body>
+</html>

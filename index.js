@@ -348,6 +348,7 @@ const SOCIAL_PAGES = {
     '/unicode-blocks': ['Unicode Blocks Reference — Fonts Sanchaya', 'Reference of all Unicode blocks with character grids; paste a character to find its block. Useful for checking Kannada font coverage.'],
     '/visualizations': ['Kannada Font Visualizations — Fonts Sanchaya', 'Word cloud, font comparison, glyph gallery and font bingo for exploring Kannada typefaces.'],
     '/tools/engine-inspector': ['Kannada Rendering Engine Inspector — Fonts Sanchaya', 'Compare how the browser and HarfBuzz shape Kannada text for any font, to find rendering and shaping bugs.'],
+    '/tools/typetest': ['Kannada Type Tester — Fonts Sanchaya', 'Upload or pick a Kannada font and test conjuncts, matras, numbers and paragraphs with your own size, spacing and OpenType settings.'],
     '/getSuggestionForm': ['Suggest a Kannada Font — Fonts Sanchaya', 'Know a Kannada font we have not indexed? Suggest it to help build the most complete Kannada font directory.'],
     '/bug-reports': ['Font Rendering Bug Reports — Fonts Sanchaya', 'Community-reported Kannada font rendering issues and their status.', true],
 }
@@ -1159,6 +1160,10 @@ router.get('/engine-inspector/:family', async (req, res) => {
 });
 
 /*--------------Engine Inspector tool page-------------- */
+
+router.get('/tools/typetest', (req, res) => {
+    res.render('typetest', { page: { ...pages } })
+})
 
 router.get('/tools/engine-inspector', (req, res) => {
     let pag = {...pages}

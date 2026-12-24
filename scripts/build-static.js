@@ -84,7 +84,7 @@ const families = Object.entries(fontsJson).map(([key, f]) => {
 const FOOTER = `<footer><p>
 <a href="https://sanchaya.org">Sanchaya</a> · <a href="https://sanchifoundation.org">Sanchi Foundation</a> ·
 <a href="https://converter.sanchaya.net">Nudi → Unicode Converter</a> · <a href="https://ocr.sanchaya.net">Kannada OCR</a> · <a href="https://kittel.sanchaya.net">Kittel</a> · <a href="https://vachana.sanchaya.net">Vachana</a> ·
-<a href="https://typetest.sanchaya.net">Type Test</a></p>
+<a href="/tools/typetest">Type Test</a></p>
 <p>ಫಾಂಟ್ಸ್ ಸಂಚಯ — each font keeps its own license; check it before use.</p></footer>`
 
 const crumbsLd = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) })
@@ -371,7 +371,7 @@ const homeAz = () => `<div class="container"><nav class="az-strip" aria-label="B
 const TOOLS = [
   ['https://converter.sanchaya.net', 'converter.sanchaya.net', 'Nudi / ASCII → Unicode Converter', 'Turn legacy Nudi, Baraha and ASCII Kannada text into real Unicode, then test it in any font.', 'fa-exchange-alt'],
   ['https://ocr.sanchaya.net', 'ocr.sanchaya.net', 'Kannada OCR & Print Digitization', 'The pipeline behind Sanchaya\'s print revivals: from scanned pages to searchable text.', 'fa-file-image'],
-  ['https://typetest.sanchaya.net', 'typetest.sanchaya.net', 'Kannada TypeSetting & Specimen Lab', 'Set paragraphs and compare typefaces in a dedicated type-testing lab.', 'fa-font'],
+  ['/tools/typetest', 'fonts.sanchaya.net/tools/typetest', 'Kannada TypeSetting & Specimen Lab', 'Set paragraphs and compare typefaces in a dedicated type-testing lab.', 'fa-font'],
   ['https://kittel.sanchaya.net', 'kittel.sanchaya.net', 'Kittel Kannada Dictionary', 'Classical Kannada lexicography corpus, home of the Karnata F Kittel revival.', 'fa-book'],
   ['https://vachana.sanchaya.net', 'vachana.sanchaya.net', 'Vachana Literature Corpus', 'Classical Kannada literature, searchable online.', 'fa-feather-alt'],
   ['https://sanchaya.org', 'sanchaya.org', 'Sanchaya', 'The community project behind this index.', null, '/img/sanchaya-logo.png'],
