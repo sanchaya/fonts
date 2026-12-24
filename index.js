@@ -566,7 +566,8 @@ router.get('/visualizations', (req, res) => {
     const fontFamilies = Object.keys(fonts)
     const fontList = fontFamilies.map(key => ({
         name: fonts[key].family,
-        link: fonts[key].link,
+        // css family of one style: fonts.css declares each style, not the family
+        link: `'${(fonts[key].fonts.find(f => /regular/i.test(f.font)) || fonts[key].fonts[0]).font}'`,
         styles: fonts[key].fonts.length,
         meta: metadata[key] || {}
     }))

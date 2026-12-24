@@ -56,6 +56,10 @@
         .proverb-item { background: var(--bg-color); padding: 30px; border-radius: 10px; text-align: center; font-size: 1.5rem; min-height: 100px; display: flex; align-items: center; justify-content: center; }
         
         /* Font Comparison */
+        .compare-text { width: 100%; padding: 10px; margin: 0 5px 5px; font-size: 16px; border: 1px solid var(--border-dropdown); border-radius: 8px; background: var(--third-color); color: var(--text-color1); }
+        .compare-size { display: block; margin: 0 5px 5px; }
+        .compare-size input { display: inline-block; vertical-align: middle; width: 220px; max-width: 60vw; }
+        .compare-sample { overflow-wrap: anywhere; line-height: 1.5; }
         .comparison-controls { margin-bottom: 20px; }
         .comparison-controls select { padding: 10px; margin: 5px; border-radius: 5px; border: 1px solid var(--primary-color); }
         .comparison-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -160,6 +164,8 @@
             <div class="viz-section">
                 <h2><i class="fas fa-columns"></i> ಹೋಲಿಕೆ</h2>
                 <div class="comparison-controls">
+                    <input type="text" id="compareText" class="compare-text" value="ಕನ್ನಡ ಅಕ್ಷರಗಳು" aria-label="Text to compare">
+                    <label class="compare-size">Size <input type="range" id="compareSize" min="14" max="96" value="32"></label>
                     <select id="compareSelect1"><option value="">Select Font 1</option></select>
                     <select id="compareSelect2"><option value="">Select Font 2</option></select>
                     <select id="compareSelect3"><option value="">Select Font 3</option></select>
@@ -227,6 +233,11 @@
             $('.viz-content').removeClass('active');
             $('#' + $(this).data('tab')).addClass('active');
         });
+        
+        // /visualizations#comparison opens a tab directly (used by the menu)
+        function openTabFromHash() { $('.viz-tab[data-tab="' + location.hash.slice(1).replace(/[^a-z]/g, '') + '"]').click(); }
+        $(window).on('hashchange', openTabFromHash);
+        $(openTabFromHash);
         
         // Word Cloud
         function initWordCloud() {
@@ -316,10 +327,12 @@
                 }
                 selected.forEach(link => {
                     const font = fonts.find(f => f.link === link);
-                    grid.append('<div class="comparison-item"><div style="font-family:' + link + ';font-size:2rem;">ಕನ್ನಡ ಅಕ್ಷರಗಳು</div><div class="comparison-text">' + font.name + '</div></div>');
+                    const sample = $('<div class="compare-sample">').css({ fontFamily: link, fontSize: $('#compareSize').val() + 'px' }).text($('#compareText').val() || 'ಕನ್ನಡ ಅಕ್ಷರಗಳು');
+                    grid.append($('<div class="comparison-item">').append(sample, $('<div class="comparison-text">').text(font.name)));
                 });
             }
             
+            $('#compareText, #compareSize').on('input', updateComparison);
             selects.forEach(s => s.change(updateComparison));
         }
         
