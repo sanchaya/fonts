@@ -540,4 +540,6 @@ button[type="submit"]:hover {
   body .ei-controls { grid-template-columns: 1fr !important; } /* overrides an inline style */
   body .slide-menu { overflow-y: auto; max-width: 85vw; } /* a drawer, with room to tap outside and close */
   body nav .right-nav { z-index: 10001; } /* the centred logo block is z 10001 and covered the menu button */
+  body nav .right-nav { pointer-events: none; } /* but the bar itself must not cover the logo */
+  body nav .right-nav > * { pointer-events: auto; }
 }
