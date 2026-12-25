@@ -348,6 +348,7 @@ const SOCIAL_PAGES = {
     '/unicode-blocks': ['Unicode Blocks Reference — Fonts Sanchaya', 'Reference of all Unicode blocks with character grids; paste a character to find its block. Useful for checking Kannada font coverage.'],
     '/visualizations': ['Kannada Font Visualizations — Fonts Sanchaya', 'Word cloud, font comparison, glyph gallery and font bingo for exploring Kannada typefaces.'],
     '/tools/engine-inspector': ['Kannada Rendering Engine Inspector — Fonts Sanchaya', 'Compare how the browser and HarfBuzz shape Kannada text for any font, to find rendering and shaping bugs.'],
+    '/compare': ['Compare Kannada Fonts — Fonts Sanchaya', 'Type your own Kannada text and compare up to four fonts side by side, at any size.'],
     '/tools/typetest': ['Kannada Type Tester — Fonts Sanchaya', 'Upload or pick a Kannada font and test conjuncts, matras, numbers and paragraphs with your own size, spacing and OpenType settings.'],
     '/getSuggestionForm': ['Suggest a Kannada Font — Fonts Sanchaya', 'Know a Kannada font we have not indexed? Suggest it to help build the most complete Kannada font directory.'],
     '/bug-reports': ['Font Rendering Bug Reports — Fonts Sanchaya', 'Community-reported Kannada font rendering issues and their status.', true],
@@ -560,18 +561,24 @@ router.get('/unicode-blocks', (req, res) => {
     })
 })
 
-router.get('/visualizations', (req, res) => {
+// one entry per family; fonts.css declares each style, not the family, so link is a style's name
+const comparableFonts = () => {
     const fonts = require('./fonts.json')
-    const metadata = require('./fontMetadata.json')
-    
-    const fontFamilies = Object.keys(fonts)
-    const fontList = fontFamilies.map(key => ({
+    return Object.keys(fonts).map(key => ({
+        key,
         name: fonts[key].family,
-        // css family of one style: fonts.css declares each style, not the family
         link: `'${(fonts[key].fonts.find(f => /regular/i.test(f.font)) || fonts[key].fonts[0]).font}'`,
-        styles: fonts[key].fonts.length,
-        meta: metadata[key] || {}
+        styles: fonts[key].fonts.length
     }))
+}
+
+router.get('/compare', (req, res) => {
+    res.render('compare', { page: { ...pages }, fonts: comparableFonts() })
+})
+
+router.get('/visualizations', (req, res) => {
+    const metadata = require('./fontMetadata.json')
+    const fontList = comparableFonts().map(f => ({ ...f, meta: metadata[f.key] || {} }))
     
     const kannadaWords = [
         'ಕನ್ನಡ', 'ಬೆಂಗಳೂರು', 'ಮೈಸೂರು', 'ಮಂಗಳೂರು', 'ದಕ್ಷಿಣ',

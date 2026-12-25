@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Kannada Fonts — ಫಾಂಟ್ಸ್ ಸಂಚಯ</title>
+    <%- include('partials/social-meta') %>
+    <link rel="icon" type="image/png" href="/img/favicon-32x32.png">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script src="/js/home.js"></script>
+    <style>
+        .cmp { max-width: 900px; color: var(--text-color1); padding-bottom: 40px; }
+        .cmp h1 { font-size: 1.6rem; }
+        .cmp input[type="text"], .cmp select { width: 100%; padding: 10px; font-size: 16px; border: 1px solid var(--border-dropdown); border-radius: 8px; background: var(--third-color); color: var(--text-color1); }
+        .cmp .cmp-size { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+        .cmp .cmp-size input { flex: 1; max-width: 320px; }
+        .cmp-item { border: 1px solid var(--border-color); border-radius: 12px; background: var(--third-color); padding: 12px 16px; margin-top: 12px; }
+        .cmp-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; }
+        .cmp-head button { min-height: 36px; border: 0; background: none; color: var(--text-color1); }
+        .cmp-sample { overflow-wrap: anywhere; line-height: 1.5; }
+        .cmp select { margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <%- include('partials/navbar') %>
+    <main class="container cmp">
+        <h1>ಫಾಂಟ್ ಹೋಲಿಕೆ — Compare Kannada fonts</h1>
+        <input type="text" id="cmp-text" value="ಕನ್ನಡ ಅಕ್ಷರಗಳು ಸುಂದರ" aria-label="Text to compare">
+        <label class="cmp-size">Size <input type="range" id="cmp-size" min="14" max="120" value="40"></label>
+        <div id="cmp-list"></div>
+        <select id="cmp-add" aria-label="Add a font"></select>
+    </main>
+    <script data-cfasync="false">
+    (function () {
+        var fonts = <%- JSON.stringify(fonts).replace(/</g, '\\u003c') %>
+        var max = 4, params = new URLSearchParams(location.search)
+        var text = document.getElementById('cmp-text'), size = document.getElementById('cmp-size')
+        var list = document.getElementById('cmp-list'), add = document.getElementById('cmp-add')
+        var find = function (k) { return fonts.filter(function (f) { return f.key === k })[0] }
+        var picked = (params.get('fonts') || '').split(',').filter(find).slice(0, max)
+        if (params.get('text')) text.value = params.get('text')
+        if (params.get('size')) size.value = params.get('size')
+
+        function el(tag, className, content) {
+            var node = document.createElement(tag)
+            node.className = className
+            if (content) node.textContent = content
+            return node
+        }
+        // the address holds the whole comparison, so it can be shared
+        function remember() {
+            var q = new URLSearchParams({ fonts: picked.join(','), text: text.value, size: size.value })
+            history.replaceState(null, '', '/compare?' + q)
+            try { sessionStorage.setItem('compareFonts', JSON.stringify(picked)) } catch (e) {}
+        }
+        function samples() {
+            list.querySelectorAll('.cmp-sample').forEach(function (s) {
+                s.textContent = text.value
+                s.style.fontSize = size.value + 'px'
+            })
+        }
+        function draw() {
+            list.textContent = ''
+            picked.forEach(function (k) {
+                var font = find(k), item = el('div', 'cmp-item'), head = el('div', 'cmp-head')
+                var link = el('a', '', font.name), remove = el('button', '', '✕ Remove'), sample = el('div', 'cmp-sample')
+                link.href = '/family/' + encodeURIComponent(k)
+                remove.type = 'button'
+                remove.setAttribute('aria-label', 'Remove ' + font.name)
+                remove.onclick = function () { picked.splice(picked.indexOf(k), 1); draw(); remember() }
+                sample.style.fontFamily = font.link
+                head.append(link, remove)
+                item.append(head, sample)
+                list.appendChild(item)
+            })
+            add.textContent = ''
+            add.add(new Option(picked.length ? 'Add another font…' : 'Choose a font…', ''))
+            fonts.forEach(function (f) { if (picked.indexOf(f.key) < 0) add.add(new Option(f.name, f.key)) })
+            add.hidden = picked.length >= max
+            samples()
+        }
+        add.onchange = function () { picked.push(add.value); draw(); remember() }
+        text.oninput = size.oninput = function () { samples(); remember() }
+        draw()
+    })()
+    </script>
+</body>
+</html>

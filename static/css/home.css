@@ -2225,3 +2225,16 @@ a.hi-tool:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-2
   body .additional-toolbar .fa-caret-down,
   body .additional-toolbar .fa-caret-up { display: none; }
 }
+
+/* compare: button on each card, bar once something is picked */
+.compare-wrap { position: relative; border-radius: 12px; }
+.compare-wrap > a { display: block; height: 100%; }
+.compare-wrap > a .font { padding-bottom: 52px; }
+.compare-add { position: absolute; right: 8px; bottom: 8px; min-height: 36px; padding: 4px 14px; font-size: 13px; border: 1px solid var(--border-dropdown); border-radius: 20px; background: var(--third-color); color: var(--text-color1); }
+.compare-add[aria-pressed="true"] { background: #4361ee; border-color: #4361ee; color: #fff; }
+.compare-add:disabled { opacity: .4; }
+.compare-bar { position: fixed; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: 12px; white-space: nowrap; padding: 8px 10px 8px 18px; border-radius: 30px; background: #1a1a2e; color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.compare-bar[hidden], .compare-bar [hidden] { display: none; }
+.compare-bar .compare-go { padding: 8px 18px; border-radius: 20px; background: #4361ee; color: #fff; font-weight: 600; text-decoration: none; }
+.compare-bar .compare-clear { min-height: 36px; border: 0; background: none; color: #d5d8f0; }
+body.comparing .cdn-note { display: none; }

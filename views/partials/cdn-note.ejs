@@ -3,26 +3,30 @@
     .cdn-note { position: fixed; right: 16px; width: 300px; max-width: calc(100vw - 32px); box-sizing: border-box; z-index: 9998; padding: 12px 40px 12px 14px; background: #fff; color: #1a1a2e; border: 1px solid #c8d0ff; border-left: 4px solid #4361ee; border-radius: 12px; box-shadow: 0 8px 24px rgba(26, 26, 46, .16); font-size: 13px; line-height: 1.45; text-align: left; }
     .cdn-note[hidden] { display: none; }
     .cdn-note strong { display: block; font-size: 14px; }
-    .cdn-note p { margin: 2px 0 6px; color: #4a4a68; }
+    .cdn-note ul { margin: 6px 0 0; padding-left: 18px; color: #4a4a68; }
+    .cdn-note li { margin-top: 4px; }
     .cdn-note a { color: #4361ee; font-weight: 600; }
     .cdn-note button { position: absolute; top: 2px; right: 2px; width: 36px; height: 36px; border: 0; background: none; font-size: 20px; color: #4a4a68; }
     body.dark .cdn-note { background: #16213e; color: #fff; }
-    body.dark .cdn-note p, body.dark .cdn-note button { color: #d5d8f0; }
+    body.dark .cdn-note ul, body.dark .cdn-note button { color: #d5d8f0; }
     body.dark .cdn-note a { color: #9db0ff; }
 </style>
-<aside id="cdn-note" class="cdn-note" aria-label="Sanchaya Font CDN" hidden>
+<aside id="cdn-note" class="cdn-note" aria-label="What's new on Fonts Sanchaya" hidden>
     <button type="button" aria-label="Close">&#215;</button>
-    <strong>New: Sanchaya Font CDN</strong>
-    <p>Use free Kannada fonts on your website with one line of CSS.<br><span lang="kn">ನಿಮ್ಮ ಜಾಲತಾಣದಲ್ಲಿ ಕನ್ನಡ ಫಾಂಟ್ ಬಳಸಿ.</span></p>
-    <a href="https://cdnfonts.sanchaya.net">cdnfonts.sanchaya.net &#8594;</a>
+    <strong>What's new <span lang="kn">· ಹೊಸತು</span></strong>
+    <ul>
+        <li><a href="/compare">Compare fonts</a> side by side with your own text</li>
+        <li><a href="/tools/typetest">TypeTest</a>: check conjuncts, spacing and paragraphs</li>
+        <li><a href="https://cdnfonts.sanchaya.net">Font CDN</a>: use free Kannada fonts on your website</li>
+    </ul>
 </aside>
 <script>
 (function () {
-    var note = document.getElementById('cdn-note'), key = 'cdnNoteSeen'
+    var note = document.getElementById('cdn-note'), key = 'whatsNew-2026-12' // change when the list above changes
     try { if (localStorage.getItem(key)) return } catch (e) {}
     function seen() { note.hidden = true; try { localStorage.setItem(key, '1') } catch (e) {} }
     note.querySelector('button').addEventListener('click', seen)
-    note.querySelector('a').addEventListener('click', seen)
+    note.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', seen) })
     setTimeout(function () {
         var bar = document.getElementById('support-bar')
         note.style.bottom = (bar ? bar.offsetHeight : 0) + 12 + 'px' // sit above the support bar
