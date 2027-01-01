@@ -428,7 +428,7 @@ homeFragments({ url: '/', title: 'Kannada Fonts — Complete Index with Free Dow
   body: homeInfoBody(), az: homeAz(), script: HOME_TABS })
 
 // crawl files
-const urls = [...new Set(pagesOut.map(p => p[0]))]
+const urls = [...new Set([...pagesOut.map(p => p[0]), '/tulu', ...require('../tulu/catalog.json').map(r=>'/tulu/font/'+r.id)])]
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${LASTMOD}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 write('family-map.json', JSON.stringify(Object.fromEntries(usable.map(f => [f.slug, f.key]))))
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /login\nDisallow: /logout\nDisallow: /api/\nDisallow: /getFonts\nDisallow: /export\nDisallow: /qa-report/\nDisallow: /submit-\n\nSitemap: ${SITE}/sitemap.xml\n`)

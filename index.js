@@ -389,6 +389,7 @@ var throwErrorPage = (res,msg) =>{
 
 
 /*------------------app routing-------------- */
+require('./tulu/routes')(router, pages, rateLimit)
 router.get('/font/:family/:font', async (req,res) => {
     let page = {...pages}
     let param = req.params

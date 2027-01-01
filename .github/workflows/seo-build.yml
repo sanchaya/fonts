@@ -12,5 +12,6 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: sudo apt-get install -y fonts-dejavu-core # Latin fallback for specimen cards
       - run: npm ci
-      - run: npm run build # writes dist/; the Express app serves it (see index.js)
+      - run: npm run build # writes dist/ and verifies licensed Tulu assets
+      - run: npm run test:tulu
       - run: test -f dist/sitemap.xml && test -f dist/robots.txt && test -f dist/_home/head.html

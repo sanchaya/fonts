@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><title>Tulu–Tigalari fonts — Fonts Sanchaya</title><%- include('head') %></head><body>
+<%- include('../partials/navbar') %>
+<main class="tulu-page">
+<a href="/">Kannada fonts</a> / Tulu fonts
+<h1>ತುಳು ಲಿಪಿ · Tulu–Tigalari fonts</h1>
+<p class="tulu-lead">Explore Unicode and historical Tulu typefaces. Browse versions, verify their provenance and compare the licensed Unicode fonts.</p>
+<div class="tulu-counts"><%= new Set(records.map(r=>r.catalog_family)).size %> families · <%= records.length %> versions · <%= records.filter(r=>r.encoding==='native_tulu_tigalari').length %> native Unicode versions</div>
+<section aria-label="TypeTest and comparison" class="tulu-panel">
+<h2 style="margin-top:0">TypeTest &amp; compare</h2>
+<div class="tulu-controls"><label>Test sequence<select id="tulu-preset"><% fixtures.forEach(f=>{ %><option value="<%= f.text %>"><%= f.label %></option><% }) %></select></label><label>Size <input id="tulu-size" type="range" min="16" max="88" value="40"></label></div>
+<label for="tulu-text">Custom Unicode Tulu text</label><textarea id="tulu-text" rows="2" lang="tcy-Tutg"><%= fixtures[2].text %></textarea>
+<div class="tulu-renders" id="tulu-comparison"><% records.filter(r=>r.preview).forEach(r=>{ %><div class="tulu-panel"><a href="/tulu/font/<%= r.id %>"><%= r.catalog_family %> · <%= r.release_label %></a><div class="tulu-preview" lang="tcy-Tutg" data-font="<%= r.preview %>" data-font-id="<%= r.id %>"></div><small class="tulu-muted" data-font-status>Loading font…</small></div><% }) %></div>
+<% if(!records.some(r=>r.preview)){ %><p>Local preview assets are unavailable. Font source links remain available below.</p><% } %>
+</section>
+<h2>Font library</h2>
+<div class="tulu-controls"><label>Search fonts<input id="tulu-search" type="search" placeholder="Font name, designer, version"></label><label>Encoding<select id="tulu-encoding"><option value="">All encodings</option><option value="native_tulu_tigalari">Native Unicode</option><option value="legacy_latin_mapping">Legacy Latin</option><option value="legacy_malayalam_mapping">Legacy Malayalam</option></select></label></div>
+<p id="tulu-results" aria-live="polite"></p>
+<div class="tulu-grid"><% records.forEach(r=>{ %>
+<article class="tulu-card" data-encoding="<%= r.encoding %>" data-search="<%= [r.catalog_family,r.release_label,r.designer_credit,r.embedded_family].filter(Boolean).join(' ').toLowerCase() %>">
+<h3><a href="/tulu/font/<%= r.id %>"><%= r.catalog_family %> · <%= r.release_label %></a></h3>
+<span class="tulu-tag"><%= r.encoding==='native_tulu_tigalari'?'Native Unicode':r.encoding==='legacy_latin_mapping'?'Legacy Latin':'Legacy Malayalam' %></span>
+<p><%= r.designer_credit || 'Designer attribution not confirmed' %></p>
+<p><strong><%= r.glyph_count %></strong> glyphs <% if(r.encoding==='native_tulu_tigalari'){ %> · <%= r.unicode17_assigned_coverage %>/80 assigned characters<% } %></p>
+<p><%= r.license_status %></p>
+<div class="tulu-linkrow"><a href="/tulu/font/<%= r.id %>">Font details &amp; QA</a><a href="<%= r.source_url %>">Official source</a></div>
+</article><% }) %></div>
+<h2>About coverage and legacy fonts</h2><p>Tulu–Tigalari was added in Unicode 16.0 (U+11380–U+113FF). Coverage uses the 80 assigned Unicode 17.0 code points, not all 128 block positions. Older Latin- and Malayalam-mapped fonts cannot be compared using ordinary Tulu Unicode text. A coverage count is not a shaping certification.</p>
+<p><a href="/unicode-blocks">Unicode block reference</a> · <a href="/getSuggestionForm">Suggest a font</a> · <a href="/bug-reports">Report a rendering issue</a></p>
+</main><script src="/js/tulu.js" defer></script></body></html>

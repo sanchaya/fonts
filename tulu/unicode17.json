@@ -1,0 +1,402 @@
+[
+  {
+    "cp": 70528,
+    "name": "TULU-TIGALARI LETTER A",
+    "category": "Lo"
+  },
+  {
+    "cp": 70529,
+    "name": "TULU-TIGALARI LETTER AA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70530,
+    "name": "TULU-TIGALARI LETTER I",
+    "category": "Lo"
+  },
+  {
+    "cp": 70531,
+    "name": "TULU-TIGALARI LETTER II",
+    "category": "Lo"
+  },
+  {
+    "cp": 70532,
+    "name": "TULU-TIGALARI LETTER U",
+    "category": "Lo"
+  },
+  {
+    "cp": 70533,
+    "name": "TULU-TIGALARI LETTER UU",
+    "category": "Lo"
+  },
+  {
+    "cp": 70534,
+    "name": "TULU-TIGALARI LETTER VOCALIC R",
+    "category": "Lo"
+  },
+  {
+    "cp": 70535,
+    "name": "TULU-TIGALARI LETTER VOCALIC RR",
+    "category": "Lo"
+  },
+  {
+    "cp": 70536,
+    "name": "TULU-TIGALARI LETTER VOCALIC L",
+    "category": "Lo"
+  },
+  {
+    "cp": 70537,
+    "name": "TULU-TIGALARI LETTER VOCALIC LL",
+    "category": "Lo"
+  },
+  {
+    "cp": 70539,
+    "name": "TULU-TIGALARI LETTER EE",
+    "category": "Lo"
+  },
+  {
+    "cp": 70542,
+    "name": "TULU-TIGALARI LETTER AI",
+    "category": "Lo"
+  },
+  {
+    "cp": 70544,
+    "name": "TULU-TIGALARI LETTER OO",
+    "category": "Lo"
+  },
+  {
+    "cp": 70545,
+    "name": "TULU-TIGALARI LETTER AU",
+    "category": "Lo"
+  },
+  {
+    "cp": 70546,
+    "name": "TULU-TIGALARI LETTER KA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70547,
+    "name": "TULU-TIGALARI LETTER KHA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70548,
+    "name": "TULU-TIGALARI LETTER GA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70549,
+    "name": "TULU-TIGALARI LETTER GHA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70550,
+    "name": "TULU-TIGALARI LETTER NGA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70551,
+    "name": "TULU-TIGALARI LETTER CA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70552,
+    "name": "TULU-TIGALARI LETTER CHA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70553,
+    "name": "TULU-TIGALARI LETTER JA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70554,
+    "name": "TULU-TIGALARI LETTER JHA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70555,
+    "name": "TULU-TIGALARI LETTER NYA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70556,
+    "name": "TULU-TIGALARI LETTER TTA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70557,
+    "name": "TULU-TIGALARI LETTER TTHA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70558,
+    "name": "TULU-TIGALARI LETTER DDA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70559,
+    "name": "TULU-TIGALARI LETTER DDHA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70560,
+    "name": "TULU-TIGALARI LETTER NNA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70561,
+    "name": "TULU-TIGALARI LETTER TA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70562,
+    "name": "TULU-TIGALARI LETTER THA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70563,
+    "name": "TULU-TIGALARI LETTER DA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70564,
+    "name": "TULU-TIGALARI LETTER DHA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70565,
+    "name": "TULU-TIGALARI LETTER NA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70566,
+    "name": "TULU-TIGALARI LETTER PA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70567,
+    "name": "TULU-TIGALARI LETTER PHA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70568,
+    "name": "TULU-TIGALARI LETTER BA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70569,
+    "name": "TULU-TIGALARI LETTER BHA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70570,
+    "name": "TULU-TIGALARI LETTER MA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70571,
+    "name": "TULU-TIGALARI LETTER YA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70572,
+    "name": "TULU-TIGALARI LETTER RA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70573,
+    "name": "TULU-TIGALARI LETTER LA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70574,
+    "name": "TULU-TIGALARI LETTER VA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70575,
+    "name": "TULU-TIGALARI LETTER SHA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70576,
+    "name": "TULU-TIGALARI LETTER SSA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70577,
+    "name": "TULU-TIGALARI LETTER SA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70578,
+    "name": "TULU-TIGALARI LETTER HA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70579,
+    "name": "TULU-TIGALARI LETTER LLA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70580,
+    "name": "TULU-TIGALARI LETTER RRA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70581,
+    "name": "TULU-TIGALARI LETTER LLLA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70583,
+    "name": "TULU-TIGALARI SIGN AVAGRAHA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70584,
+    "name": "TULU-TIGALARI VOWEL SIGN AA",
+    "category": "Mc"
+  },
+  {
+    "cp": 70585,
+    "name": "TULU-TIGALARI VOWEL SIGN I",
+    "category": "Mc"
+  },
+  {
+    "cp": 70586,
+    "name": "TULU-TIGALARI VOWEL SIGN II",
+    "category": "Mc"
+  },
+  {
+    "cp": 70587,
+    "name": "TULU-TIGALARI VOWEL SIGN U",
+    "category": "Mn"
+  },
+  {
+    "cp": 70588,
+    "name": "TULU-TIGALARI VOWEL SIGN UU",
+    "category": "Mn"
+  },
+  {
+    "cp": 70589,
+    "name": "TULU-TIGALARI VOWEL SIGN VOCALIC R",
+    "category": "Mn"
+  },
+  {
+    "cp": 70590,
+    "name": "TULU-TIGALARI VOWEL SIGN VOCALIC RR",
+    "category": "Mn"
+  },
+  {
+    "cp": 70591,
+    "name": "TULU-TIGALARI VOWEL SIGN VOCALIC L",
+    "category": "Mn"
+  },
+  {
+    "cp": 70592,
+    "name": "TULU-TIGALARI VOWEL SIGN VOCALIC LL",
+    "category": "Mn"
+  },
+  {
+    "cp": 70594,
+    "name": "TULU-TIGALARI VOWEL SIGN EE",
+    "category": "Mc"
+  },
+  {
+    "cp": 70597,
+    "name": "TULU-TIGALARI VOWEL SIGN AI",
+    "category": "Mc"
+  },
+  {
+    "cp": 70599,
+    "name": "TULU-TIGALARI VOWEL SIGN OO",
+    "category": "Mc"
+  },
+  {
+    "cp": 70600,
+    "name": "TULU-TIGALARI VOWEL SIGN AU",
+    "category": "Mc"
+  },
+  {
+    "cp": 70601,
+    "name": "TULU-TIGALARI AU LENGTH MARK",
+    "category": "Mc"
+  },
+  {
+    "cp": 70602,
+    "name": "TULU-TIGALARI SIGN CANDRA ANUNASIKA",
+    "category": "Mc"
+  },
+  {
+    "cp": 70604,
+    "name": "TULU-TIGALARI SIGN ANUSVARA",
+    "category": "Mc"
+  },
+  {
+    "cp": 70605,
+    "name": "TULU-TIGALARI SIGN VISARGA",
+    "category": "Mc"
+  },
+  {
+    "cp": 70606,
+    "name": "TULU-TIGALARI SIGN VIRAMA",
+    "category": "Mn"
+  },
+  {
+    "cp": 70607,
+    "name": "TULU-TIGALARI SIGN LOOPED VIRAMA",
+    "category": "Mc"
+  },
+  {
+    "cp": 70608,
+    "name": "TULU-TIGALARI CONJOINER",
+    "category": "Mn"
+  },
+  {
+    "cp": 70609,
+    "name": "TULU-TIGALARI REPHA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70610,
+    "name": "TULU-TIGALARI GEMINATION MARK",
+    "category": "Mn"
+  },
+  {
+    "cp": 70611,
+    "name": "TULU-TIGALARI SIGN PLUTA",
+    "category": "Lo"
+  },
+  {
+    "cp": 70612,
+    "name": "TULU-TIGALARI DANDA",
+    "category": "Po"
+  },
+  {
+    "cp": 70613,
+    "name": "TULU-TIGALARI DOUBLE DANDA",
+    "category": "Po"
+  },
+  {
+    "cp": 70615,
+    "name": "TULU-TIGALARI SIGN OM PUSHPIKA",
+    "category": "Po"
+  },
+  {
+    "cp": 70616,
+    "name": "TULU-TIGALARI SIGN SHRII PUSHPIKA",
+    "category": "Po"
+  },
+  {
+    "cp": 70625,
+    "name": "TULU-TIGALARI VEDIC TONE SVARITA",
+    "category": "Mn"
+  },
+  {
+    "cp": 70626,
+    "name": "TULU-TIGALARI VEDIC TONE ANUDATTA",
+    "category": "Mn"
+  }
+]

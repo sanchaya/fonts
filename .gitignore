@@ -20,3 +20,7 @@ dist
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
 !static/typetest/index.html
+
+# Tulu source assets are fetched at build time and SHA-256 verified.
+/static/tulu-fonts/*.ttf
+/static/tulu-fonts/*.tmp
