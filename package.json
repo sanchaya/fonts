@@ -7,7 +7,9 @@
     "start": "node index.js",
     "dev": "nodemon index.js",
     "ui": "browser-sync start --proxy localhost:4040 --files=**/*  --ignore=node_modules --reload-delay 1 --no-ui --no-inject-changes",
-    "build": "node scripts/build-static.js"
+    "build": "node scripts/build-static.js",
+    "prebuild": "node scripts/prepare-tulu-fonts.js",
+    "test:tulu": "node --test tests/tulu.test.js"
   },
   "author": "thirumurugan",
   "license": "AGPL-3.0",

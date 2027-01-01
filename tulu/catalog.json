@@ -1,0 +1,954 @@
+[
+  {
+    "id": "allige",
+    "catalog_family": "Allige",
+    "release_label": "Academy 1.4",
+    "encoding": "legacy_latin_mapping",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": null,
+    "embedded_family": "XAAlAlieg(allige)Academy1.4",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 1.000",
+    "postscript_name": "XAAlAliegalligeAcademy14-Reg",
+    "format": "TTF",
+    "glyph_count": 134,
+    "mapped_codepoints": 67,
+    "unicode17_assigned_coverage": 0,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [],
+    "missing_unicode17_assigned": null,
+    "latin_basic_count": 63,
+    "malayalam_count": 0,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "liga"
+    ],
+    "gpos": [
+      "kern"
+    ],
+    "gsub_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "gpos_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "embedding_fsType": 4,
+    "bytes": 93108,
+    "sha256": "fe59a3294cb170ab936270e07373c6fe17335afcb7b9f152a30cb4e5c7a6174d",
+    "license_status": "OFL-1.1 declared by foundry; binary-specific confirmation pending",
+    "publication_policy": "link_only_until_license_confirmed",
+    "source_url": "https://github.com/OpenTuluFont/allige",
+    "download_url": "https://raw.githubusercontent.com/OpenTuluFont/allige/main/XAAlAlieg%28allige%29Academy1.4.ttf",
+    "archive_member": null,
+    "alternate_downloads": [
+      {
+        "url": "https://www.jaitulunad.in/storage/files/fontfamily/XAAlAlieg%28allige%29Academy1.4.ttf",
+        "source_url": "https://www.jaitulunad.in/others/tulu-fonts"
+      }
+    ],
+    "license_evidence_urls": [
+      "https://github.com/OpenTuluFont",
+      "https://www.jaitulunad.in/others/tulu-fonts"
+    ],
+    "notes": "Academy 1.4 filename; legacy Latin mapping.",
+    "shaping_test_status": "not_tested",
+    "hosted": false
+  },
+  {
+    "id": "baravu-jai",
+    "catalog_family": "Baravu",
+    "release_label": "Website file",
+    "encoding": "legacy_latin_mapping",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": "Deepak Padukone Manjunath; Prahlad P. Tantry",
+    "embedded_family": "Brvu(baravu)2.0.0",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 2.000",
+    "postscript_name": "Brvubaravu200-Regular",
+    "format": "OTF",
+    "glyph_count": 139,
+    "mapped_codepoints": 78,
+    "unicode17_assigned_coverage": 0,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [],
+    "missing_unicode17_assigned": null,
+    "latin_basic_count": 75,
+    "malayalam_count": 0,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "aalt",
+      "calt",
+      "dlig",
+      "liga",
+      "salt"
+    ],
+    "gpos": [
+      "kern"
+    ],
+    "gsub_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "gpos_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "embedding_fsType": 0,
+    "bytes": 42528,
+    "sha256": "c622dde136034835ba62f786a26609aa76a162b2617a231d4e6e3ddd614d5891",
+    "license_status": "OFL-1.1 (publisher declaration; reserved name Baravu)",
+    "publication_policy": "mirror_after_license_and_attribution_check",
+    "source_url": "https://www.jaitulunad.in/others/tulu-fonts",
+    "download_url": "https://www.jaitulunad.in/storage/files/fontfamily/Brvu-1.otf",
+    "archive_member": null,
+    "alternate_downloads": [],
+    "license_evidence_urls": [
+      "https://sites.google.com/view/jai-tulunad/tulu-lipi-fonts/baravu-1-0-0/licence",
+      "https://www.jaitulunad.in/others/tulu-fonts"
+    ],
+    "notes": "Official website variant; same internal version as repository legacy OTF but different hash.",
+    "shaping_test_status": "not_tested",
+    "hosted": false
+  },
+  {
+    "id": "baravu-legacy",
+    "catalog_family": "Baravu",
+    "release_label": "Original OTF",
+    "encoding": "legacy_latin_mapping",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": "Deepak Padukone Manjunath; Prahlad P. Tantry; Jnanesh",
+    "embedded_family": "Brvu(baravu)2.0.0",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 2.000",
+    "postscript_name": "Brvubaravu200-Regular",
+    "format": "OTF",
+    "glyph_count": 135,
+    "mapped_codepoints": 75,
+    "unicode17_assigned_coverage": 0,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [],
+    "missing_unicode17_assigned": null,
+    "latin_basic_count": 73,
+    "malayalam_count": 0,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "aalt",
+      "calt",
+      "dlig",
+      "liga",
+      "salt"
+    ],
+    "gpos": [
+      "kern"
+    ],
+    "gsub_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "gpos_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "embedding_fsType": 0,
+    "bytes": 41396,
+    "sha256": "50602302cb6260677f0cafcea8a7ec87a1f18211749193c01f8f116e2a868dd7",
+    "license_status": "OFL-1.1 (publisher declaration; reserved name Baravu)",
+    "publication_policy": "mirror_after_license_and_attribution_check",
+    "source_url": "https://github.com/OpenTuluFont/baravu",
+    "download_url": "https://raw.githubusercontent.com/OpenTuluFont/baravu/main/baravu.otf",
+    "archive_member": null,
+    "alternate_downloads": [],
+    "license_evidence_urls": [
+      "https://sites.google.com/view/jai-tulunad/tulu-lipi-fonts/baravu-1-0-0/licence",
+      "https://sites.google.com/view/jai-tulunad/tulu-lipi-fonts/baravu-2-0-0"
+    ],
+    "notes": "Original legacy Latin mapping; GitHub variant differs from official website binary.",
+    "shaping_test_status": "not_tested",
+    "hosted": false
+  },
+  {
+    "id": "baravu-unicode",
+    "catalog_family": "Baravu",
+    "release_label": "Unicode release",
+    "encoding": "native_tulu_tigalari",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": "Deepak Padukone Manjunath; Prahlad P. Tantry; Jnanesh; modifications by Aahan Kotian",
+    "embedded_family": "TuluBaravu",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 1.022",
+    "postscript_name": "TuluBaravu-Regular",
+    "format": "TTF",
+    "glyph_count": 1676,
+    "mapped_codepoints": 469,
+    "unicode17_assigned_coverage": 80,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [],
+    "missing_unicode17_assigned": [],
+    "latin_basic_count": 95,
+    "malayalam_count": 0,
+    "kannada_count": 0,
+    "pua_count": 11,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "aalt",
+      "calt",
+      "ccmp",
+      "dlig",
+      "liga",
+      "locl",
+      "pres",
+      "salt",
+      "ss01",
+      "ss02",
+      "ss03"
+    ],
+    "gpos": [
+      "kern",
+      "mark",
+      "mkmk"
+    ],
+    "gsub_scripts": [
+      "DFLT",
+      "latn",
+      "tutg"
+    ],
+    "gpos_scripts": [
+      "DFLT",
+      "latn",
+      "tutg"
+    ],
+    "embedding_fsType": 0,
+    "bytes": 866228,
+    "sha256": "db43586ef447f7a60b8afd6853d0d5865e2767dabd6114b3d525d362712778ac",
+    "license_status": "Mixed / upstream permission unconfirmed",
+    "publication_policy": "link_only_permission_review",
+    "source_url": "https://github.com/OpenTuluFont/baravu",
+    "download_url": "https://raw.githubusercontent.com/OpenTuluFont/baravu/main/TuluBaravu.ttf",
+    "archive_member": null,
+    "alternate_downloads": [],
+    "license_evidence_urls": [
+      "https://github.com/OpenTuluFont",
+      "https://sites.google.com/view/jai-tulunad/tulu-lipi-fonts/baravu-1-0-0/licence"
+    ],
+    "notes": "Binary name ID 13 says base v3.1 permission not confirmed; MIT additions and OFL components do not resolve base rights.",
+    "shaping_test_status": "not_tested",
+    "hosted": false
+  },
+  {
+    "id": "darage",
+    "catalog_family": "Darage",
+    "release_label": "v1 (2020)",
+    "encoding": "legacy_latin_mapping",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": null,
+    "embedded_family": "Xdareg(darage)v1",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 1.000",
+    "postscript_name": "Xdaregdaragev1-Regular",
+    "format": "OTF",
+    "glyph_count": 377,
+    "mapped_codepoints": 66,
+    "unicode17_assigned_coverage": 0,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [],
+    "missing_unicode17_assigned": null,
+    "latin_basic_count": 63,
+    "malayalam_count": 0,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "liga"
+    ],
+    "gpos": [
+      "kern"
+    ],
+    "gsub_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "gpos_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "embedding_fsType": 4,
+    "bytes": 84504,
+    "sha256": "f9942e8a455613281d48216861770c7b4ee2a9346cfeed0191b6e623a8b4ef16",
+    "license_status": "OFL-1.1 in source repository; binary attribution check pending",
+    "publication_policy": "mirror_after_license_and_attribution_check",
+    "source_url": "https://github.com/OpenTuluFont/darage",
+    "download_url": "https://github.com/PrahladTantry/Darage/archive/10eea81/Darage-10eea81.tar.gz",
+    "archive_member": "Darage-10eea81/Xdareg(darage)v1(RL).otf",
+    "alternate_downloads": [
+      {
+        "url": "https://raw.githubusercontent.com/lecramyajiv/fonts-indic-other/main/OTF/Darage/Darage.otf",
+        "source_url": "https://github.com/lecramyajiv/fonts-indic-other"
+      }
+    ],
+    "license_evidence_urls": [
+      "https://github.com/OpenTuluFont/darage/blob/main/OFL.txt",
+      "https://www.slackbuilds.org/repository/15.0/system/fonts-indic-other/"
+    ],
+    "notes": "Author archive and Slackware mirror bytes identical; design credit not verified.",
+    "shaping_test_status": "not_tested",
+    "hosted": false
+  },
+  {
+    "id": "mallige-legacy",
+    "catalog_family": "Mallige",
+    "release_label": "Legacy v1.4",
+    "encoding": "native_tulu_tigalari",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": "Prahlad Prasad Tantry",
+    "embedded_family": "XmlAlieg(mallige)v1",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 1.000",
+    "postscript_name": "XmlAliegmalligev1-Regular",
+    "format": "TTF",
+    "glyph_count": 1791,
+    "mapped_codepoints": 175,
+    "unicode17_assigned_coverage": 72,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [
+      "U+1138A",
+      "U+1138C",
+      "U+1138D",
+      "U+1138F",
+      "U+113C1",
+      "U+113C3",
+      "U+113C4",
+      "U+113C6"
+    ],
+    "missing_unicode17_assigned": [
+      {
+        "codepoint": "U+113D0",
+        "name": "TULU-TIGALARI CONJOINER"
+      },
+      {
+        "codepoint": "U+113D1",
+        "name": "TULU-TIGALARI REPHA"
+      },
+      {
+        "codepoint": "U+113D2",
+        "name": "TULU-TIGALARI GEMINATION MARK"
+      },
+      {
+        "codepoint": "U+113D3",
+        "name": "TULU-TIGALARI SIGN PLUTA"
+      },
+      {
+        "codepoint": "U+113D4",
+        "name": "TULU-TIGALARI DANDA"
+      },
+      {
+        "codepoint": "U+113D5",
+        "name": "TULU-TIGALARI DOUBLE DANDA"
+      },
+      {
+        "codepoint": "U+113E1",
+        "name": "TULU-TIGALARI VEDIC TONE SVARITA"
+      },
+      {
+        "codepoint": "U+113E2",
+        "name": "TULU-TIGALARI VEDIC TONE ANUDATTA"
+      }
+    ],
+    "latin_basic_count": 90,
+    "malayalam_count": 0,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "liga"
+    ],
+    "gpos": [
+      "kern"
+    ],
+    "gsub_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "gpos_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "embedding_fsType": 4,
+    "bytes": 1983696,
+    "sha256": "477380b7791996214e49890e1d4608b6b78738e78069154e735bd75e63791072",
+    "license_status": "OFL-1.1 (repository license)",
+    "publication_policy": "mirror_after_QA",
+    "source_url": "https://github.com/OpenTuluFont/mallige",
+    "download_url": "https://raw.githubusercontent.com/OpenTuluFont/mallige/main/XmlAlieg%28mallige%29v1.4.ttf",
+    "archive_member": null,
+    "alternate_downloads": [],
+    "license_evidence_urls": [
+      "https://github.com/OpenTuluFont/mallige/blob/main/OFL.txt"
+    ],
+    "notes": "Despite filename v1.4, has native Tulu block mappings; lacks tutg GSUB script tag. Treat as earlier Unicode candidate rather than Latin legacy.",
+    "shaping_test_status": "not_tested",
+    "hosted": false
+  },
+  {
+    "id": "mallige-unicode-v1",
+    "catalog_family": "Mallige",
+    "release_label": "v1",
+    "encoding": "native_tulu_tigalari",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": "Prahlad Prasad Tantry",
+    "embedded_family": "Mallige_unicode",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 1.000",
+    "postscript_name": "Malligeunicode-Regular",
+    "format": "TTF",
+    "glyph_count": 1853,
+    "mapped_codepoints": 177,
+    "unicode17_assigned_coverage": 74,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [
+      "U+1138A",
+      "U+1138C",
+      "U+1138D",
+      "U+1138F",
+      "U+113C1",
+      "U+113C3",
+      "U+113C4",
+      "U+113C6"
+    ],
+    "missing_unicode17_assigned": [
+      {
+        "codepoint": "U+113D2",
+        "name": "TULU-TIGALARI GEMINATION MARK"
+      },
+      {
+        "codepoint": "U+113D3",
+        "name": "TULU-TIGALARI SIGN PLUTA"
+      },
+      {
+        "codepoint": "U+113D4",
+        "name": "TULU-TIGALARI DANDA"
+      },
+      {
+        "codepoint": "U+113D5",
+        "name": "TULU-TIGALARI DOUBLE DANDA"
+      },
+      {
+        "codepoint": "U+113E1",
+        "name": "TULU-TIGALARI VEDIC TONE SVARITA"
+      },
+      {
+        "codepoint": "U+113E2",
+        "name": "TULU-TIGALARI VEDIC TONE ANUDATTA"
+      }
+    ],
+    "latin_basic_count": 90,
+    "malayalam_count": 0,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "akhn",
+      "blwf",
+      "liga",
+      "rphf"
+    ],
+    "gpos": [
+      "kern",
+      "mark"
+    ],
+    "gsub_scripts": [
+      "DFLT",
+      "latn",
+      "tutg"
+    ],
+    "gpos_scripts": [
+      "DFLT",
+      "latn",
+      "tutg"
+    ],
+    "embedding_fsType": 4,
+    "bytes": 2148332,
+    "sha256": "a37e07fe9afb9437f8ba5b997f24f3bb678492bf989a347a4a9991f1d1367dbf",
+    "license_status": "OFL-1.1 (repository license)",
+    "publication_policy": "mirror_after_QA",
+    "source_url": "https://github.com/TantryTuluFonts/Mallige_unicode",
+    "download_url": "https://raw.githubusercontent.com/PrahladTantry/Mallige_unicode/main/Mallige_Unicode_v1.ttf",
+    "archive_member": null,
+    "alternate_downloads": [],
+    "license_evidence_urls": [
+      "https://github.com/TantryTuluFonts/Mallige_unicode/blob/main/OFL.txt"
+    ],
+    "notes": "Historical Unicode release; eight mapped positions unassigned in Unicode 17.",
+    "shaping_test_status": "not_tested",
+    "hosted": true,
+    "asset_url": "https://raw.githubusercontent.com/TantryTuluFonts/Mallige_unicode/be241ec0735e019d500b7d812664218a4ec0879b/Mallige_Unicode_v1.ttf"
+  },
+  {
+    "id": "mallige-unicode-v2",
+    "catalog_family": "Mallige",
+    "release_label": "v2",
+    "encoding": "native_tulu_tigalari",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": "Prahlad Prasad Tantry",
+    "embedded_family": "Mallige_unicode",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 1.019-vattufix31",
+    "postscript_name": "Malligeunicode-Regular",
+    "format": "TTF",
+    "glyph_count": 2014,
+    "mapped_codepoints": 181,
+    "unicode17_assigned_coverage": 78,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [
+      "U+1138A",
+      "U+1138C",
+      "U+1138D",
+      "U+1138F",
+      "U+113C1",
+      "U+113C3",
+      "U+113C4",
+      "U+113C6"
+    ],
+    "missing_unicode17_assigned": [
+      {
+        "codepoint": "U+113D2",
+        "name": "TULU-TIGALARI GEMINATION MARK"
+      },
+      {
+        "codepoint": "U+113D3",
+        "name": "TULU-TIGALARI SIGN PLUTA"
+      }
+    ],
+    "latin_basic_count": 90,
+    "malayalam_count": 0,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "akhn",
+      "blwf",
+      "liga",
+      "rphf"
+    ],
+    "gpos": [
+      "kern",
+      "mark",
+      "mkmk"
+    ],
+    "gsub_scripts": [
+      "DFLT",
+      "latn",
+      "tutg"
+    ],
+    "gpos_scripts": [
+      "DFLT",
+      "latn",
+      "tutg"
+    ],
+    "embedding_fsType": 4,
+    "bytes": 2184400,
+    "sha256": "73f5ff743fe3eb4bd2fc998841c51ab0764e20006ca0d526ac35c23fd27506fd",
+    "license_status": "OFL-1.1 (repository license)",
+    "publication_policy": "mirror_after_QA",
+    "source_url": "https://github.com/TantryTuluFonts/Mallige_unicode",
+    "download_url": "https://raw.githubusercontent.com/PrahladTantry/Mallige_unicode/main/Mallige_Unicode_v2.ttf",
+    "archive_member": null,
+    "alternate_downloads": [],
+    "license_evidence_urls": [
+      "https://github.com/TantryTuluFonts/Mallige_unicode/blob/main/OFL.txt"
+    ],
+    "notes": "Prefer v2 for Unicode specimen with explicit coverage caveat; eight mapped positions unassigned in Unicode 17.",
+    "shaping_test_status": "not_tested",
+    "hosted": true,
+    "asset_url": "https://raw.githubusercontent.com/TantryTuluFonts/Mallige_unicode/be241ec0735e019d500b7d812664218a4ec0879b/Mallige_Unicode_v2.ttf"
+  },
+  {
+    "id": "mandara",
+    "catalog_family": "Mandara",
+    "release_label": "v1",
+    "encoding": "legacy_latin_mapping",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": null,
+    "embedded_family": "XmMdar(mandara)v1(RL)",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 1.000",
+    "postscript_name": "XmMdarmandarav1RL-Regular",
+    "format": "TTF",
+    "glyph_count": 158,
+    "mapped_codepoints": 65,
+    "unicode17_assigned_coverage": 0,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [],
+    "missing_unicode17_assigned": null,
+    "latin_basic_count": 62,
+    "malayalam_count": 0,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "liga"
+    ],
+    "gpos": [
+      "kern"
+    ],
+    "gsub_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "gpos_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "embedding_fsType": 4,
+    "bytes": 96092,
+    "sha256": "f47aafaad4d4887346d9339f795b8bb4ccd4d72b8fa73bb309724047a1bed245",
+    "license_status": "OFL-1.1 declared by foundry; binary-specific confirmation pending",
+    "publication_policy": "link_only_until_license_confirmed",
+    "source_url": "https://github.com/OpenTuluFont/mandara",
+    "download_url": "https://raw.githubusercontent.com/OpenTuluFont/mandara/main/XmMdar%28mandara%29v1%28RL%29.ttf",
+    "archive_member": null,
+    "alternate_downloads": [
+      {
+        "url": "https://www.jaitulunad.in/storage/files/fontfamily/mandara.ttf",
+        "source_url": "https://www.jaitulunad.in/others/tulu-fonts"
+      }
+    ],
+    "license_evidence_urls": [
+      "https://github.com/OpenTuluFont",
+      "https://www.jaitulunad.in/others/tulu-fonts"
+    ],
+    "notes": "Academy-style legacy Latin mapping; individual author not found.",
+    "shaping_test_status": "not_tested",
+    "hosted": false
+  },
+  {
+    "id": "pingara",
+    "catalog_family": "Pingara",
+    "release_label": "V5",
+    "encoding": "legacy_latin_mapping",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": null,
+    "embedded_family": "Pingara Tulu font",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 1.000",
+    "postscript_name": "PingaraTulu",
+    "format": "OTF",
+    "glyph_count": 145,
+    "mapped_codepoints": 79,
+    "unicode17_assigned_coverage": 0,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [],
+    "missing_unicode17_assigned": null,
+    "latin_basic_count": 75,
+    "malayalam_count": 0,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "aalt",
+      "calt",
+      "dlig",
+      "liga",
+      "salt"
+    ],
+    "gpos": [
+      "kern",
+      "mark"
+    ],
+    "gsub_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "gpos_scripts": [
+      "DFLT",
+      "latn"
+    ],
+    "embedding_fsType": 4,
+    "bytes": 39576,
+    "sha256": "2bcbb39fc34f952856e99a88ad536315a90d488f4de93317e7e6660fdbf89099",
+    "license_status": "Unverified",
+    "publication_policy": "link_only_until_license_confirmed",
+    "source_url": "https://www.jaitulunad.in/others/tulu-fonts",
+    "download_url": "https://www.jaitulunad.in/storage/files/fontfamily/Pingara_Tulu_Font_V5.otf",
+    "archive_member": null,
+    "alternate_downloads": [],
+    "license_evidence_urls": [
+      "https://www.jaitulunad.in/others/tulu-fonts",
+      "https://www.unicode.org/L2/L2025/25082-tulu-tigalari-additions.pdf"
+    ],
+    "notes": "File named V5 although embedded version 1.000; proposal mentions Pingara. Legacy Latin mapping.",
+    "shaping_test_status": "not_tested",
+    "hosted": false
+  },
+  {
+    "id": "srihari-type-1",
+    "catalog_family": "Srihari",
+    "release_label": "Type 1",
+    "encoding": "legacy_malayalam_mapping",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": "K. P. Rao, Nishkal & Nishchith (binary credits); Nishkal (distributor)",
+    "embedded_family": "Srihari TYPE 1",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 1.00.00",
+    "postscript_name": "SrihariTYPE1",
+    "format": "TTF",
+    "glyph_count": 393,
+    "mapped_codepoints": 194,
+    "unicode17_assigned_coverage": 0,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [],
+    "missing_unicode17_assigned": null,
+    "latin_basic_count": 95,
+    "malayalam_count": 75,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 500,
+    "variable": false,
+    "gsub": [
+      "akhn",
+      "blwf",
+      "blws",
+      "half",
+      "pres",
+      "pstf",
+      "psts"
+    ],
+    "gpos": [
+      "kern"
+    ],
+    "gsub_scripts": [
+      "latn",
+      "mlym"
+    ],
+    "gpos_scripts": [
+      "latn",
+      "mlym"
+    ],
+    "embedding_fsType": 0,
+    "bytes": 97640,
+    "sha256": "d432d5326a036e5b137c079a0256b4af12243624595e9de4a62ff86e7903e0e2",
+    "license_status": "Embedded no rights reserved; exact redistribution terms not verified",
+    "publication_policy": "link_only_until_license_confirmed",
+    "source_url": "https://ka-naadagurukula.teachable.com/courses/1117706/lectures/31132910",
+    "download_url": "https://uploads.teachablecdn.com/attachments/ypdoUXZpRoYRiuUWwCJA_Srihari+TYPE+1.ttf",
+    "archive_member": null,
+    "alternate_downloads": [],
+    "license_evidence_urls": [
+      "https://www.thetulufont.in/download"
+    ],
+    "notes": "Manuscript-based style; Malayalam codepoint mapping.",
+    "shaping_test_status": "not_tested",
+    "hosted": false
+  },
+  {
+    "id": "srihari-type-2",
+    "catalog_family": "Srihari",
+    "release_label": "Type 2",
+    "encoding": "legacy_malayalam_mapping",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": "K. P. Rao, Nishkal & Nishchith (binary credits); Nishkal (distributor)",
+    "embedded_family": "Srihari TYPE 2",
+    "embedded_style": "Regular",
+    "embedded_version": "1.00.00",
+    "postscript_name": "Srihari2",
+    "format": "TTF",
+    "glyph_count": 265,
+    "mapped_codepoints": 190,
+    "unicode17_assigned_coverage": 0,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [],
+    "missing_unicode17_assigned": null,
+    "latin_basic_count": 92,
+    "malayalam_count": 75,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "akhn",
+      "blwf",
+      "blws",
+      "half",
+      "pstf"
+    ],
+    "gpos": [
+      "abvm",
+      "blwm",
+      "kern"
+    ],
+    "gsub_scripts": [
+      "DFLT",
+      "mlym"
+    ],
+    "gpos_scripts": [
+      "DFLT",
+      "mlym"
+    ],
+    "embedding_fsType": 0,
+    "bytes": 90092,
+    "sha256": "f7f5ad33373e184ad31d728ec9e3b2a8606aa179dea6fe0c8c1a40135c733a13",
+    "license_status": "Free download; redistribution not explicitly licensed",
+    "publication_policy": "link_only_until_license_confirmed",
+    "source_url": "https://ka-naadagurukula.teachable.com/courses/1117706/lectures/31132910",
+    "download_url": "https://uploads.teachablecdn.com/attachments/M2bwPPK2Qb2XUEdUCfFP_Srihari+Type+2.ttf",
+    "archive_member": null,
+    "alternate_downloads": [],
+    "license_evidence_urls": [
+      "https://www.thetulufont.in/download"
+    ],
+    "notes": "Based on KTSA primer by GVS Ullal; Malayalam codepoint mapping.",
+    "shaping_test_status": "not_tested",
+    "hosted": false
+  },
+  {
+    "id": "tulu-lipi",
+    "catalog_family": "Tulu Lipi",
+    "release_label": "01",
+    "encoding": "legacy_malayalam_mapping",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": "K. P. Rao and Tulu Academy (distributor); Kevin & Siji (embedded metadata)",
+    "embedded_family": "TuluLipi",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 0.730 2004",
+    "postscript_name": "TuluLipi-T1",
+    "format": "TTF",
+    "glyph_count": 531,
+    "mapped_codepoints": 204,
+    "unicode17_assigned_coverage": 0,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [],
+    "missing_unicode17_assigned": null,
+    "latin_basic_count": 95,
+    "malayalam_count": 85,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "akhn",
+      "blwf",
+      "blws",
+      "half",
+      "pres",
+      "pstf",
+      "psts",
+      "rphf"
+    ],
+    "gpos": [
+      "abvm",
+      "blwm",
+      "kern"
+    ],
+    "gsub_scripts": [
+      "DFLT",
+      "mlym"
+    ],
+    "gpos_scripts": [
+      "DFLT",
+      "mlym"
+    ],
+    "embedding_fsType": 0,
+    "bytes": 350908,
+    "sha256": "0ff64aa2f57c0e7bc7fffec808c071340ba03857cc253eea3688e75a53dacee7",
+    "license_status": "Embedded permissive wording; provenance conflict needs confirmation",
+    "publication_policy": "link_only_until_license_confirmed",
+    "source_url": "https://ka-naadagurukula.teachable.com/courses/1117706/lectures/31132910",
+    "download_url": "https://uploads.teachablecdn.com/attachments/qHQ0SXfqQymh0dNnqL11_TuluLipi01.ttf",
+    "archive_member": null,
+    "alternate_downloads": [],
+    "license_evidence_urls": [
+      "https://ka-naadagurukula.teachable.com/courses/1117706/lectures/31132910"
+    ],
+    "notes": "Embedded credits may refer to underlying Malayalam font; do not present them as confirmed Tulu glyph designers.",
+    "shaping_test_status": "not_tested",
+    "hosted": false
+  },
+  {
+    "id": "tulu-sri",
+    "catalog_family": "Tulu Sri",
+    "release_label": "20.21",
+    "encoding": "legacy_malayalam_mapping",
+    "script": "Tutg",
+    "language": "tcy",
+    "designer_credit": "Nishkal & Nishchith (binary); Nishkal, GVS Ullal, Vidya Sri and Dr. Guru (publisher credits)",
+    "embedded_family": "TULUSRI",
+    "embedded_style": "Regular",
+    "embedded_version": "Version 20.20.",
+    "postscript_name": "TULUSRI",
+    "format": "TTF",
+    "glyph_count": 463,
+    "mapped_codepoints": 215,
+    "unicode17_assigned_coverage": 0,
+    "unicode17_assigned_total": 80,
+    "unassigned_in_unicode17": [],
+    "missing_unicode17_assigned": null,
+    "latin_basic_count": 95,
+    "malayalam_count": 95,
+    "kannada_count": 0,
+    "pua_count": 0,
+    "weight_class": 400,
+    "variable": false,
+    "gsub": [
+      "akhn",
+      "blwf",
+      "blws",
+      "half",
+      "pstf"
+    ],
+    "gpos": [
+      "abvm",
+      "blwm"
+    ],
+    "gsub_scripts": [
+      "mlym"
+    ],
+    "gpos_scripts": [
+      "mlym"
+    ],
+    "embedding_fsType": 0,
+    "bytes": 156140,
+    "sha256": "f874c35d36abd7b09e92f538d1c3dba6cf0db69e47e95d783f9f7c121b348abb",
+    "license_status": "Free download; redistribution not explicitly licensed",
+    "publication_policy": "link_only_until_license_confirmed",
+    "source_url": "https://ka-naadagurukula.teachable.com/courses/1117706/lectures/31132910",
+    "download_url": "https://uploads.teachablecdn.com/attachments/1rC9H52RcGOFCiehykTw_TULUSRI_%2820.21%29.ttf",
+    "archive_member": null,
+    "alternate_downloads": [],
+    "license_evidence_urls": [
+      "https://www.thetulufont.in/download"
+    ],
+    "notes": "20.21 filename but internal 20.20. Malayalam codepoint mapping.",
+    "shaping_test_status": "not_tested",
+    "hosted": false
+  }
+]

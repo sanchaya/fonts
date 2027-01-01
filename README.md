@@ -25,6 +25,14 @@ The project code (Express server, views, scripts) is licensed under the **MIT Li
 - **Bug Reports** — Submit and acknowledge font rendering issues
 - **Font Suggestions** — Community-driven font submission
 
+## Tulu–Tigalari collection
+
+The [Tulu collection](https://fonts.sanchaya.net/tulu) indexes nine families (14 audited binaries), separate from the Kannada catalogue. Each version has source and license information, cmap coverage, OpenType features and a glyph inventory. The two licensed Mallige Unicode releases provide browser previews, syllabary, TypeTest comparison and HarfBuzz/FreeType inspection. Other records link to their upstream sources until redistribution rights are confirmed.
+
+Coverage uses the 80 officially assigned Unicode 17.0 characters. Unassigned proposal positions are reported separately; legacy Latin/Malayalam mappings have no Unicode coverage grade. Browser fallback and missing-glyph diagnostics do not prove correct shaping. Tulu conjoiner, virama and looped virama are tested separately.
+
+`npm run build` fetches only commit-pinned Mallige assets and verifies their SHA-256 hashes (the original OFL notice is included). `npm run test:tulu` verifies the catalogue, coverage and rendered templates after asset preparation. `npm start` without prepared assets shows metadata and upstream links, rather than misleading previews. The existing Python HarfBuzz/FreeType renderer is required for the dual-engine check.
+
 ## Installation
 
 ### Prerequisites
